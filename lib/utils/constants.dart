@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+abstract final class AppColors {
+  static const Color medicalWhite = Color(0xFFFFFFFF);
+  static const Color trustBlue = Color(0xFF0052CC);
+  static const Color alertRed = Color(0xFFFF3B30);
+  static const Color calmGrey = Color(0xFFF5F7FA);
+  static const Color textBlack = Color(0xFF171717);
+  static const Color softText = Color(0xFF666666);
+  static const Color success = Color(0xFF34C759);
+  static const Color warning = Color(0xFFFFCC00);
+  static const Color error = Color(0xFFFF3B30);
+}
+
+abstract final class AppSizes {
+  static const double h1 = 32.0;
+  static const double h2 = 28.0;
+  static const double body = 18.0;
+  static const double button = 20.0;
+  static const double cardRadius = 16.0;
+  static const double iconSize = 48.0;
+  static const double buttonHeight = 56.0;
+  static const double padding = 16.0;
+  static const double paddingLarge = 24.0;
+  static const double paddingSmall = 8.0;
+}
+
+abstract final class AppStrings {
+  static const String appName = 'SOS Guide';
+  static const String emergencyNumber = '119';
+  static const String offlineModeActive = 'Offline Mode Active';
+  static const String whatIsEmergency = '어떤 상황인가요?';
+  static const String nextStep = '다음 단계';
+  static const String previousStep = '이전 단계';
+  static const String callEmergency = '119 신고';
+  static const String settings = '설정';
+  static const String emergencyContact = '비상 연락처';
+  static const String save = '저장';
+}
