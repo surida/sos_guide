@@ -6,6 +6,7 @@ import '../utils/constants.dart';
 import '../widgets/emergency_call_button.dart';
 import '../widgets/step_indicator.dart';
 import '../widgets/timer_widget.dart';
+import '../widgets/metronome_widget.dart';
 
 class GuideScreen extends StatefulWidget {
   final Situation situation;
@@ -140,6 +141,16 @@ class _GuideScreenState extends State<GuideScreen> {
                     key: ValueKey('timer_$_currentStepIndex'),
                     durationSeconds: _currentStep.timerSeconds,
                     onComplete: _onTimerComplete,
+                    color: widget.situation.color,
+                  ),
+                ],
+                if (_currentStep.hasMetronome) ...[
+                  const SizedBox(height: AppSizes.paddingLarge),
+                  MetronomeWidget(
+                    key: ValueKey('metronome_$_currentStepIndex'),
+                    targetCount: _currentStep.metronomeCount,
+                    bpm: _currentStep.metronomeBpm,
+                    onComplete: _onMetronomeComplete,
                     color: widget.situation.color,
                   ),
                 ],
@@ -303,6 +314,16 @@ class _GuideScreenState extends State<GuideScreen> {
       const SnackBar(
         content: Text('타이머가 완료되었습니다.'),
         backgroundColor: AppColors.success,
+      ),
+    );
+  }
+
+  void _onMetronomeComplete() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('30회 압박 완료! 인공호흡을 2회 실시하세요.'),
+        backgroundColor: AppColors.success,
+        duration: Duration(seconds: 2),
       ),
     );
   }
