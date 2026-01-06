@@ -1,0 +1,206 @@
+{
+  "categories": [
+    {
+      "id": "c_emergency",
+      "title": "응급 처치",
+      "icon": "assets/images/icon_emergency.png",
+      "situations": [
+        {
+          "id": "s_cpr",
+          "title": "심폐소생술",
+          "subtitle": "숨을 쉬지 않아요",
+          "color": "#FF3B30",
+          "steps": [
+            {
+              "order": 1,
+              "text": "환자의 어깨를 두드리며 의식을 확인하세요.",
+              "image": "assets/images/cpr_step1.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 2,
+              "text": "반응이 없다면 즉시 119에 신고하세요. 주변 사람에게 AED를 요청하세요.",
+              "image": "assets/images/cpr_step2.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 3,
+              "text": "가슴 중앙을 강하게 압박하세요. (분당 100~120회, 깊이 5cm)",
+              "image": "assets/images/cpr_step3.png",
+              "voice": "",
+              "timer_seconds": 120
+            },
+            {
+              "order": 4,
+              "text": "30회 압박 후 인공호흡 2회를 실시하세요. (훈련받은 경우)",
+              "image": "assets/images/cpr_step4.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 5,
+              "text": "구급대가 도착하거나 환자가 반응할 때까지 반복하세요.",
+              "image": "assets/images/cpr_step5.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": "s_bleeding",
+          "title": "지혈",
+          "subtitle": "피가 많이 나요",
+          "color": "#FF3B30",
+          "steps": [
+            {
+              "order": 1,
+              "text": "깨끗한 천으로 출혈 부위를 강하게 누르세요.",
+              "image": "assets/images/bleeding_step1.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 2,
+              "text": "출혈 부위를 심장보다 높게 올리세요.",
+              "image": "assets/images/bleeding_step2.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 3,
+              "text": "지혈이 되지 않으면 압박을 유지하며 119에 신고하세요.",
+              "image": "assets/images/bleeding_step3.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": "s_choking",
+          "title": "기도 폐쇄",
+          "subtitle": "목에 뭔가 걸렸어요",
+          "color": "#FF9500",
+          "steps": [
+            {
+              "order": 1,
+              "text": "환자가 기침을 할 수 있으면 기침을 유도하세요.",
+              "image": "assets/images/choking_step1.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 2,
+              "text": "뒤에서 양손으로 배꼽 위를 강하게 밀어올리세요. (하임리히법)",
+              "image": "assets/images/choking_step2.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 3,
+              "text": "이물질이 나올 때까지 반복하세요.",
+              "image": "assets/images/choking_step3.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": "s_burn",
+          "title": "화상",
+          "subtitle": "뜨거운 것에 데었어요",
+          "color": "#FF9500",
+          "steps": [
+            {
+              "order": 1,
+              "text": "즉시 흐르는 찬물에 10분 이상 식히세요.",
+              "image": "assets/images/burn_step1.png",
+              "voice": "",
+              "timer_seconds": 600
+            },
+            {
+              "order": 2,
+              "text": "물집은 터뜨리지 마세요. 깨끗한 천으로 덮으세요.",
+              "image": "assets/images/burn_step2.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 3,
+              "text": "화상이 심하면 119에 신고하세요.",
+              "image": "assets/images/burn_step3.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_disaster",
+      "title": "재난 대응",
+      "icon": "assets/images/icon_disaster.png",
+      "situations": [
+        {
+          "id": "s_earthquake",
+          "title": "지진",
+          "subtitle": "땅이 흔들려요",
+          "color": "#5856D6",
+          "steps": [
+            {
+              "order": 1,
+              "text": "테이블 아래로 들어가 머리를 보호하세요.",
+              "image": "assets/images/earthquake_step1.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 2,
+              "text": "흔들림이 멈추면 신발을 신고 가스와 전기를 차단하세요.",
+              "image": "assets/images/earthquake_step2.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 3,
+              "text": "엘리베이터를 사용하지 말고 계단으로 대피하세요.",
+              "image": "assets/images/earthquake_step3.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": "s_fire",
+          "title": "화재",
+          "subtitle": "불이 났어요",
+          "color": "#FF3B30",
+          "steps": [
+            {
+              "order": 1,
+              "text": "불을 발견하면 \"불이야!\" 외치고 119에 신고하세요.",
+              "image": "assets/images/fire_step1.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 2,
+              "text": "자세를 낮추고 젖은 수건으로 코와 입을 막으세요.",
+              "image": "assets/images/fire_step2.png",
+              "voice": "",
+              "timer_seconds": 0
+            },
+            {
+              "order": 3,
+              "text": "비상구를 통해 밖으로 대피하세요. 절대 엘리베이터 사용 금지!",
+              "image": "assets/images/fire_step3.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
