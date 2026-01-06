@@ -58,6 +58,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: AppSizes.padding),
                   ElevatedButton(
                     onPressed: () => dataProvider.loadContent(),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(120, 48),
+                    ),
                     child: const Text('다시 시도'),
                   ),
                 ],
@@ -80,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
           backgroundColor: AppColors.alertRed,
           foregroundColor: AppColors.medicalWhite,
           padding: const EdgeInsets.symmetric(horizontal: 12),
+          minimumSize: const Size(0, 36),
         ),
         icon: const Icon(Icons.phone, size: 18),
         label: const Text('119', style: TextStyle(fontWeight: FontWeight.bold)),
