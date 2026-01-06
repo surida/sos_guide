@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../utils/constants.dart';
+import '../widgets/emergency_call_button.dart';
 import '../widgets/step_indicator.dart';
+import '../widgets/timer_widget.dart';
 
 class GuideScreen extends StatefulWidget {
   final Situation situation;
@@ -32,7 +34,7 @@ class _GuideScreenState extends State<GuideScreen> {
           ],
         ),
       ),
-      floatingActionButton: _buildEmergencyFab(context),
+      floatingActionButton: const EmergencyCallButton(),
     );
   }
 
@@ -101,7 +103,11 @@ class _GuideScreenState extends State<GuideScreen> {
                 ),
                 if (_currentStep.hasTimer) ...[
                   const SizedBox(height: AppSizes.paddingLarge),
-                  _buildTimerSection(),
+                  TimerWidget(
+                    key: ValueKey('timer_$_currentStepIndex'),
+                    durationSeconds: _currentStep.timerSeconds,
+                    onComplete: _onTimerComplete,
+                  ),
                 ],
               ],
             ),
@@ -183,36 +189,6 @@ class _GuideScreenState extends State<GuideScreen> {
     }
   }
 
-  Widget _buildTimerSection() {
-    return Container(
-      padding: const EdgeInsets.all(AppSizes.padding),
-      decoration: BoxDecoration(
-        color: AppColors.warning.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(AppSizes.cardRadius),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.timer, color: AppColors.warning),
-          const SizedBox(width: AppSizes.paddingSmall),
-          Text(
-            '타이머: ${_formatDuration(_currentStep.timerSeconds)}',
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: AppColors.textBlack,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _formatDuration(int seconds) {
-    final minutes = seconds ~/ 60;
-    final remainingSeconds = seconds % 60;
-    return '${minutes.toString().padLeft(2, '0')}:${remainingSeconds.toString().padLeft(2, '0')}';
-  }
-
   Widget _buildNavigation(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSizes.padding),
@@ -249,7 +225,6 @@ class _GuideScreenState extends State<GuideScreen> {
                 ),
               if (!_isFirstStep) const SizedBox(width: AppSizes.padding),
               Expanded(
-                flex: _isFirstStep ? 1 : 1,
                 child: ElevatedButton.icon(
                   onPressed: _isLastStep
                       ? () => Navigator.pop(context)
@@ -261,21 +236,6 @@ class _GuideScreenState extends State<GuideScreen> {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildEmergencyFab(BuildContext context) {
-    return FloatingActionButton.extended(
-      onPressed: () => _showEmergencyCallDialog(context),
-      backgroundColor: AppColors.alertRed,
-      icon: const Icon(Icons.phone, color: AppColors.medicalWhite),
-      label: const Text(
-        AppStrings.callEmergency,
-        style: TextStyle(
-          color: AppColors.medicalWhite,
-          fontWeight: FontWeight.bold,
-        ),
       ),
     );
   }
@@ -292,28 +252,11 @@ class _GuideScreenState extends State<GuideScreen> {
     }
   }
 
-  void _showEmergencyCallDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('119 신고'),
-        content: const Text('119에 전화를 거시겠습니까?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('취소'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              // url_launcher will be implemented in M3
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.alertRed,
-            ),
-            child: const Text('전화하기'),
-          ),
-        ],
+  void _onTimerComplete() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('타이머가 완료되었습니다.'),
+        backgroundColor: AppColors.success,
       ),
     );
   }
