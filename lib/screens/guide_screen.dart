@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/models.dart';
+import '../providers/settings_provider.dart';
 import '../utils/constants.dart';
 import '../widgets/emergency_call_button.dart';
 import '../widgets/step_indicator.dart';
@@ -23,7 +25,17 @@ class _GuideScreenState extends State<GuideScreen> {
       _currentStepIndex == widget.situation.steps.length - 1;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<SettingsProvider>().loadSettings();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final customContact = context.watch<SettingsProvider>().emergencyContact;
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -34,7 +46,9 @@ class _GuideScreenState extends State<GuideScreen> {
           ],
         ),
       ),
-      floatingActionButton: const EmergencyCallButton(),
+      floatingActionButton: EmergencyCallButton(
+        customContact: customContact.isNotEmpty ? customContact : null,
+      ),
     );
   }
 
