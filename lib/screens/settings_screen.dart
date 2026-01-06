@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/settings_provider.dart';
 import '../utils/constants.dart';
+import '../widgets/emergency_call_button.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -101,6 +102,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           );
         },
       ),
+      floatingActionButton: const EmergencyCallButton(),
     );
   }
 

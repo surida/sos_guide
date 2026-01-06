@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../models/models.dart';
 import '../providers/data_provider.dart';
 import '../utils/constants.dart';
+import '../widgets/emergency_call_button.dart';
 import '../widgets/situation_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -27,7 +28,6 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text(AppStrings.appName),
         actions: [
-          _buildEmergencyButton(context),
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () => Navigator.pushNamed(context, '/settings'),
@@ -71,24 +71,14 @@ class _HomeScreenState extends State<HomeScreen> {
           return _buildContent(context, dataProvider);
         },
       ),
+      floatingActionButton: const EmergencyCallButton(),
     );
   }
 
   Widget _buildEmergencyButton(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      child: ElevatedButton.icon(
-        onPressed: () => _showEmergencyCallDialog(context),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.alertRed,
-          foregroundColor: AppColors.medicalWhite,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          minimumSize: const Size(0, 36),
-        ),
-        icon: const Icon(Icons.phone, size: 18),
-        label: const Text('119', style: TextStyle(fontWeight: FontWeight.bold)),
-      ),
-    );
+    // Legacy button - kept for reference if needed, but unused in new design
+    // Use FloatingActionButton instead
+    return const SizedBox.shrink();
   }
 
   Widget _buildContent(BuildContext context, DataProvider dataProvider) {
@@ -167,32 +157,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _navigateToGuide(BuildContext context, Situation situation) {
     Navigator.pushNamed(context, '/guide', arguments: situation);
-  }
-
-  void _showEmergencyCallDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('119 신고'),
-        content: const Text('119에 전화를 거시겠습니까?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('취소'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _makeEmergencyCall();
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.alertRed,
-            ),
-            child: const Text('전화하기'),
-          ),
-        ],
-      ),
-    );
   }
 
   void _makeEmergencyCall() {

@@ -6,12 +6,14 @@ class TimerWidget extends StatefulWidget {
   final int durationSeconds;
   final VoidCallback? onComplete;
   final bool autoStart;
+  final Color color;
 
   const TimerWidget({
     super.key,
     required this.durationSeconds,
     this.onComplete,
     this.autoStart = true,
+    this.color = AppColors.trustBlue,
   });
 
   @override
@@ -69,9 +71,9 @@ class _TimerWidgetState extends State<TimerWidget> {
     return Container(
       padding: const EdgeInsets.all(AppSizes.padding),
       decoration: BoxDecoration(
-        color: AppColors.trustBlue.withValues(alpha: 0.1),
+        color: widget.color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(AppSizes.cardRadius),
-        border: Border.all(color: AppColors.trustBlue.withValues(alpha: 0.3)),
+        border: Border.all(color: widget.color.withOpacity(0.3)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -86,9 +88,7 @@ class _TimerWidgetState extends State<TimerWidget> {
                   value: progress,
                   strokeWidth: 8,
                   backgroundColor: AppColors.calmGrey,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    _getProgressColor(progress),
-                  ),
+                  valueColor: AlwaysStoppedAnimation<Color>(widget.color),
                 ),
               ),
               Column(
@@ -121,7 +121,7 @@ class _TimerWidgetState extends State<TimerWidget> {
                 onPressed: _isRunning ? _stopTimer : _startTimer,
                 icon: Icon(_isRunning ? Icons.pause : Icons.play_arrow),
                 style: IconButton.styleFrom(
-                  backgroundColor: AppColors.trustBlue,
+                  backgroundColor: widget.color,
                   foregroundColor: AppColors.medicalWhite,
                 ),
               ),
@@ -145,11 +145,5 @@ class _TimerWidgetState extends State<TimerWidget> {
     final minutes = seconds ~/ 60;
     final remainingSeconds = seconds % 60;
     return '${minutes.toString().padLeft(2, '0')}:${remainingSeconds.toString().padLeft(2, '0')}';
-  }
-
-  Color _getProgressColor(double progress) {
-    if (progress > 0.5) return AppColors.trustBlue;
-    if (progress > 0.25) return AppColors.warning;
-    return AppColors.alertRed;
   }
 }

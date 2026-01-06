@@ -4,11 +4,13 @@ import '../utils/constants.dart';
 class StepIndicator extends StatelessWidget {
   final int currentStep;
   final int totalSteps;
+  final Color activeColor;
 
   const StepIndicator({
     super.key,
     required this.currentStep,
     required this.totalSteps,
+    this.activeColor = AppColors.trustBlue,
   });
 
   @override
@@ -25,10 +27,10 @@ class StepIndicator extends StatelessWidget {
           height: 8,
           decoration: BoxDecoration(
             color: isActive
-                ? AppColors.trustBlue
+                ? activeColor
                 : isPast
-                ? AppColors.trustBlue.withValues(alpha: 0.5)
-                : AppColors.softText.withValues(alpha: 0.3),
+                ? activeColor.withOpacity(0.5)
+                : AppColors.calmGrey, // Using calmGrey for pending
             borderRadius: BorderRadius.circular(4),
           ),
         );

@@ -48,12 +48,14 @@ class _GuideScreenState extends State<GuideScreen> {
       ),
       floatingActionButton: EmergencyCallButton(
         customContact: customContact.isNotEmpty ? customContact : null,
+        borderColor: widget.situation.id == 's_cpr' ? Colors.white : null,
       ),
     );
   }
 
   Widget _buildHeader(BuildContext context) {
     return Container(
+      color: widget.situation.color,
       padding: const EdgeInsets.symmetric(
         horizontal: AppSizes.padding,
         vertical: AppSizes.paddingSmall,
@@ -61,7 +63,7 @@ class _GuideScreenState extends State<GuideScreen> {
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
             onPressed: () => Navigator.pop(context),
           ),
           Expanded(
@@ -72,21 +74,21 @@ class _GuideScreenState extends State<GuideScreen> {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.calmGrey,
+                  color: Colors.white.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   'Step ${_currentStepIndex + 1} / ${widget.situation.steps.length}',
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textBlack,
+                    color: Colors.white,
                   ),
                 ),
               ),
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.close),
+            icon: const Icon(Icons.close, color: Colors.white),
             onPressed: () => Navigator.pop(context),
           ),
         ],
@@ -109,11 +111,28 @@ class _GuideScreenState extends State<GuideScreen> {
                   style: Theme.of(context).textTheme.displayLarge,
                 ),
                 const SizedBox(height: AppSizes.paddingSmall),
-                Text(
-                  _currentStep.text,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.copyWith(height: 1.6),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border(
+                      left: BorderSide(color: widget.situation.color, width: 4),
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    _currentStep.text,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(height: 1.6),
+                  ),
                 ),
                 if (_currentStep.hasTimer) ...[
                   const SizedBox(height: AppSizes.paddingLarge),
@@ -121,6 +140,7 @@ class _GuideScreenState extends State<GuideScreen> {
                     key: ValueKey('timer_$_currentStepIndex'),
                     durationSeconds: _currentStep.timerSeconds,
                     onComplete: _onTimerComplete,
+                    color: widget.situation.color,
                   ),
                 ],
               ],
@@ -136,7 +156,7 @@ class _GuideScreenState extends State<GuideScreen> {
       height: 250,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: AppColors.trustBlue.withValues(alpha: 0.1),
+        color: widget.situation.color.withOpacity(0.1),
         borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -168,14 +188,14 @@ class _GuideScreenState extends State<GuideScreen> {
           Icon(
             _getStepIcon(),
             size: 80,
-            color: AppColors.trustBlue.withValues(alpha: 0.5),
+            color: widget.situation.color.withOpacity(0.5),
           ),
           const SizedBox(height: 8),
           Text(
             'Step ${_currentStepIndex + 1}',
             style: TextStyle(
               fontSize: 16,
-              color: AppColors.trustBlue.withValues(alpha: 0.5),
+              color: widget.situation.color.withOpacity(0.5),
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -210,7 +230,7 @@ class _GuideScreenState extends State<GuideScreen> {
         color: AppColors.medicalWhite,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -222,6 +242,7 @@ class _GuideScreenState extends State<GuideScreen> {
           StepIndicator(
             currentStep: _currentStepIndex,
             totalSteps: widget.situation.steps.length,
+            activeColor: widget.situation.color,
           ),
           const SizedBox(height: AppSizes.padding),
           Row(
@@ -230,10 +251,14 @@ class _GuideScreenState extends State<GuideScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: _goToPreviousStep,
-                    icon: const Icon(Icons.arrow_back),
-                    label: const Text(AppStrings.previousStep),
+                    icon: Icon(Icons.arrow_back, color: widget.situation.color),
+                    label: Text(
+                      AppStrings.previousStep,
+                      style: TextStyle(color: widget.situation.color),
+                    ),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, AppSizes.buttonHeight),
+                      side: BorderSide(color: widget.situation.color),
                     ),
                   ),
                 ),
@@ -243,8 +268,15 @@ class _GuideScreenState extends State<GuideScreen> {
                   onPressed: _isLastStep
                       ? () => Navigator.pop(context)
                       : _goToNextStep,
-                  icon: Icon(_isLastStep ? Icons.check : Icons.arrow_forward),
+                  icon: Icon(
+                    _isLastStep ? Icons.check : Icons.arrow_forward,
+                    color: Colors.white,
+                  ),
                   label: Text(_isLastStep ? '완료' : AppStrings.nextStep),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: widget.situation.color,
+                    foregroundColor: Colors.white,
+                  ),
                 ),
               ),
             ],

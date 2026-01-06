@@ -10,6 +10,17 @@ abstract final class AppColors {
   static const Color success = Color(0xFF34C759);
   static const Color warning = Color(0xFFFFCC00);
   static const Color error = Color(0xFFFF3B30);
+
+  // Situational Colors
+  static const Color vitalRed = Color(0xFFFF3B30);
+  static const Color airwayBlue = Color(0xFF007AFF);
+  static const Color alertCrimson = Color(0xFFD70015);
+  static const Color cautionOrange = Color(0xFFFF9500);
+  static const Color flameOrange = Color(0xFFFF453A);
+  static const Color smokeDark = Color(0xFF2C2C2E);
+  static const Color safetyGreen = Color(0xFF30D158);
+  static const Color supportIndigo = Color(0xFF5856D6);
+  static const Color trafficYellow = Color(0xFFFFCC00);
 }
 
 abstract final class AppSizes {

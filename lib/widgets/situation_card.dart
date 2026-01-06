@@ -15,8 +15,11 @@ class SituationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.calmGrey,
-      borderRadius: BorderRadius.circular(AppSizes.cardRadius),
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSizes.cardRadius),
+        side: BorderSide(color: situation.color.withOpacity(0.3), width: 1.5),
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppSizes.cardRadius),
@@ -29,7 +32,7 @@ class SituationCard extends StatelessWidget {
                 width: AppSizes.iconSize,
                 height: AppSizes.iconSize,
                 decoration: BoxDecoration(
-                  color: situation.color.withValues(alpha: 0.15),
+                  color: situation.color.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

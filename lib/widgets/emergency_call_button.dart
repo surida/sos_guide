@@ -5,42 +5,68 @@ import '../utils/constants.dart';
 class EmergencyCallButton extends StatelessWidget {
   final String? customContact;
   final bool extended;
+  final Color? borderColor;
 
   const EmergencyCallButton({
     super.key,
     this.customContact,
     this.extended = true,
+    this.borderColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final Widget fab = extended
-        ? FloatingActionButton.extended(
-            onPressed: () => _showCallDialog(context),
-            backgroundColor: AppColors.alertRed,
-            icon: const Icon(Icons.phone, color: AppColors.medicalWhite),
-            label: const Text(
-              AppStrings.callEmergency,
-              style: TextStyle(
-                color: AppColors.medicalWhite,
-                fontWeight: FontWeight.bold,
-              ),
+    // 119 Call Icon (Phone with SOS or similar)
+    // Using a simple phone icon for now, but wrapped in a distinctive circular container
+    // Positioned slightly higher (bottom padding handled by Padding widget where used, or we can use margin here)
+
+    return Padding(
+      padding: const EdgeInsets.only(
+        bottom: 80.0,
+      ), // Raise position significantly to avoid bottom nav bar
+      child: GestureDetector(
+        onTap: () => _showCallDialog(context),
+        onLongPress: customContact != null
+            ? () => _callNumber(context, customContact!)
+            : null,
+        child: Container(
+          width:
+              64, // Slightly smaller than extended FAB but large enough for tap
+          height: 64,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
+            border: Border.all(
+              color: borderColor ?? Colors.white.withOpacity(0.5),
+              width: 2,
             ),
-          )
-        : FloatingActionButton(
-            onPressed: () => _showCallDialog(context),
-            backgroundColor: AppColors.alertRed,
-            child: const Icon(Icons.phone, color: AppColors.medicalWhite),
-          );
-
-    if (customContact != null) {
-      return GestureDetector(
-        onLongPress: () => _callNumber(context, customContact!),
-        child: fab,
-      );
-    }
-
-    return fab;
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.alertRed.withOpacity(0.4),
+                blurRadius: 10,
+                spreadRadius: 2,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(Icons.phone_in_talk, color: Colors.white, size: 28),
+              SizedBox(height: 2),
+              Text(
+                '119',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _showCallDialog(BuildContext context) {

@@ -52,7 +52,7 @@
           "id": "s_bleeding",
           "title": "지혈",
           "subtitle": "피가 많이 나요",
-          "color": "#FF3B30",
+          "color": "#D70015",
           "steps": [
             {
               "order": 1,
@@ -81,7 +81,7 @@
           "id": "s_choking",
           "title": "기도 폐쇄",
           "subtitle": "목에 뭔가 걸렸어요",
-          "color": "#FF9500",
+          "color": "#007AFF",
           "steps": [
             {
               "order": 1,
@@ -146,7 +146,7 @@
           "id": "s_earthquake",
           "title": "지진",
           "subtitle": "땅이 흔들려요",
-          "color": "#5856D6",
+          "color": "#30D158",
           "steps": [
             {
               "order": 1,
@@ -175,7 +175,7 @@
           "id": "s_fire",
           "title": "화재",
           "subtitle": "불이 났어요",
-          "color": "#FF3B30",
+          "color": "#FF453A",
           "steps": [
             {
               "order": 1,

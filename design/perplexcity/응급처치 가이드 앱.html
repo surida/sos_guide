@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>응급처치 가이드</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            background: var(--color-cream-50);
+            color: var(--color-slate-900);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 초기 화면 - 카테고리 선택 */
+        .screen {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 헤더 */
+        .header {
+            background: var(--color-teal-500);
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* 카테고리 선택 버튼 */
+        .categories {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .category-btn {
+            padding: 16px;
+            background: var(--color-white);
+            border: 2px solid var(--color-gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .category-btn:active {
+            background: var(--color-gray-200);
+            transform: scale(0.98);
+        }
+
+        .category-btn.emergency {
+            border-color: var(--color-red-500);
+            color: var(--color-red-500);
+        }
+
+        /* 단계별 가이드 화면 */
+        .step-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 진행도 바 */
+        .progress-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .progress-dot {
+            flex: 1;
+            height: 4px;
+            background: var(--color-gray-200);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .progress-dot.active {
+            background: var(--color-teal-500);
+        }
+
+        .progress-dot.completed {
+            background: var(--color-teal-600);
+        }
+
+        /* 단계 제목 */
+        .step-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-teal-500);
+            margin-bottom: 8px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-slate-900);
+        }
+
+        /* 시각적 가이드 */
+        .step-visual {
+            background: var(--color-gray-200);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        /* 텍스트 설명 */
+        .step-description {
+            background: var(--color-white);
+            border-left: 4px solid var(--color-teal-500);
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .step-description strong {
+            color: var(--color-red-500);
+        }
+
+        /* 체크리스트 */
+        .checklist {
+            background: var(--color-white);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid var(--color-gray-200);
+        }
+
+        .checklist-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--color-gray-200);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item:active {
+            background: var(--color-gray-200);
+        }
+
+        .checklist-item.checked {
+            background: rgba(33, 128, 141, 0.08);
+        }
+
+        .checklist-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--color-gray-300);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .checklist-item.checked .checklist-checkbox {
+            background: var(--color-teal-500);
+            border-color: var(--color-teal-500);
+            color: white;
+        }
+
+        .checklist-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        /* 타이머 */
+        .timer-display {
+            background: var(--color-red-500);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 48px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        /* 경고 박스 */
+        .warning-box {
+            background: rgba(255, 84, 89, 0.1);
+            border-left: 4px solid var(--color-red-500);
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--color-red-500);
+            line-height: 1.5;
+        }
+
+        /* 버튼 */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--color-teal-500);
+            color: white;
+        }
+
+        .btn-primary:active {
+            background: var(--color-teal-600);
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--color-gray-200);
+            color: var(--color-slate-900);
+        }
+
+        .btn-secondary:active {
+            background: var(--color-gray-300);
+            transform: scale(0.98);
+        }
+
+        .btn-emergency {
+            background: var(--color-red-500);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 16px;
+        }
+
+        .btn-emergency:active {
+            background: var(--color-red-400);
+            transform: scale(0.98);
+        }
+
+        /* 119 긴급 버튼 */
+        .emergency-call-btn {
+            background: var(--color-red-500);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .emergency-call-btn:active {
+            background: var(--color-red-400);
+            transform: scale(0.98);
+        }
+
+        /* 팁 박스 */
+        .tip-box {
+            background: rgba(33, 128, 141, 0.1);
+            border-left: 4px solid var(--color-teal-500);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* BPM 표시 */
+        .bpm-visual {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            height: 60px;
+        }
+
+        .bpm-bar {
+            width: 4px;
+            background: var(--color-gray-200);
+            border-radius: 2px;
+            animation: pulse 0.6s ease-in-out infinite;
+        }
+
+        .bpm-bar.active {
+            background: var(--color-red-500);
+        }
+
+        @keyframes pulse {
+            0%, 100% { height: 100%; }
+            50% { height: 30%; }
+        }
+
+        /* 뒤로가기 */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            color: var(--color-teal-500);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-btn:before {
+            content: '← ';
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <h1>🚨 응급처치 가이드</h1>
+            <p>당황하지 마세요. 단계별로 따라하세요.</p>
+        </div>
+
+        <!-- 초기 화면: 카테고리 선택 -->
+        <div class="screen active" id="categoryScreen">
+            <div style="padding: 20px; flex: 1;">
+                <h2 style="font-size: 18px; margin: 0 0 20px 0;">어떤 상황인가요?</h2>
+                <div class="categories">
+                    <button class="category-btn emergency" onclick="selectCategory('cpr')">
+                        <span style="font-size: 32px; margin-bottom: 8px;">❤️</span>
+                        심폐소생술<br>(CPR)
+                    </button>
+                    <button class="category-btn emergency" onclick="selectCategory('choking')">
+                        <span style="font-size: 32px; margin-bottom: 8px;">🫁</span>
+                        질식<br>(하임리히법)
+                    </button>
+                    <button class="category-btn" onclick="selectCategory('bleeding')">
+                        <span style="font-size: 32px; margin-bottom: 8px;">🩹</span>
+                        과다<br>출혈
+                    </button>
+                    <button class="category-btn" onclick="selectCategory('fracture')">
+                        <span style="font-size: 32px; margin-bottom: 8px;">🦴</span>
+                        골절<br>/탈구
+                    </button>
+                    <button class="category-btn emergency" onclick="selectCategory('highway')">
+                        <span style="font-size: 32px; margin-bottom: 8px;">🚗</span>
+                        고속도로<br>긴급상황
+                    </button>
+                    <button class="category-btn" onclick="selectCategory('burn')">
+                        <span style="font-size: 32px; margin-bottom: 8px;">🔥</span>
+                        화상<br>/열상
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CPR 가이드 화면 -->
+        <div class="screen" id="cprScreen">
+            <button class="back-btn" onclick="backToCategory()"></button>
+            <div class="step-container">
+                <!-- Step 1: 의식 확인 -->
+                <div class="guide-step" data-step="1" style="display: block;">
+                    <div class="progress-bar">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">1단계</div>
+                    <div class="step-title">의식 확인</div>
+                    <div class="step-visual">🫵</div>
+                    <div class="step-description">
+                        환자의 <strong>양쪽 어깨를 두드리면서 큰 목소리로</strong> "괜찮으세요?" 라고 물어보세요.
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 의식이 없고 호흡이 없거나 비정상이면 즉시 다음 단계로!
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(1, 'cpr')">다음 단계</button>
+                </div>
+
+                <!-- Step 2: 119 신고 및 AED -->
+                <div class="guide-step" data-step="2" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">2단계</div>
+                    <div class="step-title">119 신고 + AED</div>
+                    <button class="emergency-call-btn" onclick="alert('119로 전화를 걸어주세요! 앱에서는 실제 통화가 되지 않습니다.')">☎️ 119 신고하기</button>
+                    <div class="step-description">
+                        <strong>즉시 119에 신고</strong>하고 주변에 있는 사람들에게 <strong>자동심장충격기(AED)를 가져오도록</strong> 큰 목소리로 요청하세요.
+                    </div>
+                    <div class="tip-box">
+                        💡 "누군가 119에 신고해주세요!" 라고 정확히 지시하면 더 빠릅니다.
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(2, 'cpr')">다음 단계</button>
+                </div>
+
+                <!-- Step 3: 가슴압박 -->
+                <div class="guide-step" data-step="3" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                    </div>
+                    <div class="step-number">3단계</div>
+                    <div class="step-title">가슴압박 시작</div>
+                    <div class="step-visual">💪</div>
+                    <div class="timer-display" id="timer">100 BPM</div>
+                    <div style="text-align: center; color: var(--color-gray-300); font-size: 12px; margin-bottom: 20px;">가슴 중앙 위에 손을 포개서 꾹 누르세요</div>
+                    
+                    <div class="step-description">
+                        ✓ 가슴의 중앙에 손을 포개어 놓기<br>
+                        ✓ 팔을 쭉 펴고 수직으로 강하게 누르기<br>
+                        ✓ <strong>분당 100~120회 속도</strong>로 5~6cm 깊이로 누르기
+                    </div>
+
+                    <div class="warning-box">
+                        ⚠️ 갈비뼈가 부러질 수 있어도 멈추지 마세요! 생명이 먼저입니다.
+                    </div>
+
+                    <div class="tip-box">
+                        💡 "Stayin' Alive" 곡의 박자(100-120 BPM)와 일치합니다. 흥얼거리며 하세요!
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 16px; background: var(--color-gray-200); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 12px; color: var(--color-gray-300); margin-bottom: 8px;">지금 바로 시작!</div>
+                        <button class="btn btn-emergency" onclick="startCPRTimer()" id="startTimerBtn">⏱️ 타이머 시작 (30회)</button>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="nextStep(3, 'cpr')">30회 완료!</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: 인공호흡 (선택) -->
+                <div class="guide-step" data-step="4" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                    </div>
+                    <div class="step-number">4단계</div>
+                    <div class="step-title">인공호흡 (선택)</div>
+                    <div class="step-visual">💨</div>
+                    <div class="step-description">
+                        방법을 알면 2회의 인공호흡을 하세요:<br><br>
+                        1. 머리를 뒤로 젖히고 턱을 들기<br>
+                        2. 코를 막고 입으로 숨 불어넣기 (1초)<br>
+                        3. 2회 반복
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 방법을 모르거나 꺼리면 <strong>계속 가슴압박만</strong> 하세요! (가슴압박이 더 중요합니다)
+                    </div>
+                    <div class="tip-box">
+                        💡 <strong>30:2 주기 반복</strong><br>
+                        가슴압박 30회 + 인공호흡 2회를 119 도착까지 계속하세요
+                    </div>
+                    <button class="btn btn-primary" onclick="resetCPR()">처음부터</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 질식(하임리히법) 가이드 -->
+        <div class="screen" id="chokingScreen">
+            <button class="back-btn" onclick="backToCategory()"></button>
+            <div class="step-container">
+                <!-- Step 1: 상황 확인 -->
+                <div class="guide-step" data-step="1" style="display: block;">
+                    <div class="progress-bar">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">1단계</div>
+                    <div class="step-title">상황 확인</div>
+                    <div class="step-visual">🤐</div>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheckbox(this)">
+                            <div class="checklist-checkbox">✓</div>
+                            <div class="checklist-text">기도가 완전히 막혀 기침도 못함</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheckbox(this)">
+                            <div class="checklist-checkbox">✓</div>
+                            <div class="checklist-text">호흡을 할 수 없음</div>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheckbox(this)">
+                            <div class="checklist-checkbox">✓</div>
+                            <div class="checklist-text">말을 할 수 없음</div>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        ⚠️ 위 증상이 있으면 즉시 하임리히법을 시작하세요!
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(1, 'choking')">다음 단계</button>
+                </div>
+
+                <!-- Step 2: 하임리히법 -->
+                <div class="guide-step" data-step="2" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">2단계</div>
+                    <div class="step-title">하임리히법 시작</div>
+                    <div class="step-visual">🙏</div>
+                    <div class="step-description">
+                        <strong>준비 (1단계)</strong><br>
+                        1. 환자의 뒤에 서기<br>
+                        2. 양팔로 환자의 배를 감싸기<br>
+                        3. 한 손을 주먹 쥐기
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(2, 'choking')">다음</button>
+                </div>
+
+                <!-- Step 3: 압박 -->
+                <div class="guide-step" data-step="3" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                    </div>
+                    <div class="step-number">3단계</div>
+                    <div class="step-title">배 밀어내기</div>
+                    <div class="step-visual">💢</div>
+                    <div class="step-description">
+                        <strong>압박 위치:</strong><br>
+                        주먹을 명치와 배꼽 <strong>정확히 중간</strong>에 대기<br><br>
+                        <strong>강하게 위로 밀어올리기!</strong><br>
+                        • 최대의 힘으로 <strong>한 순간에</strong> 압박<br>
+                        • 음식물이 나올 때까지 반복<br>
+                        • 부드럽게 하면 안 돼요!
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 갈비뼈가 부러져도 괜찮습니다. 생명이 먼저입니다!
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(3, 'choking')">이물질 제거됨</button>
+                </div>
+
+                <!-- Step 4: 의식 상실 시 -->
+                <div class="guide-step" data-step="4" style="display: none;">
+                    <div class="step-number">4단계</div>
+                    <div class="step-title">의식을 잃으면?</div>
+                    <div class="step-visual">😴</div>
+                    <div class="step-description">
+                        의식을 잃으면 <strong>즉시 심폐소생술로 전환</strong>하세요.
+                    </div>
+                    <button class="emergency-call-btn" onclick="alert('119로 전화를 걸어주세요!')">☎️ 119 신고하기</button>
+                    <div class="tip-box">
+                        💡 심폐소생술을 시작하면 기도가 열리고 이물질이 배출될 수 있습니다.
+                    </div>
+                    <button class="btn btn-primary" onclick="resetChoking()">처음부터</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 과다 출혈 가이드 -->
+        <div class="screen" id="bleedingScreen">
+            <button class="back-btn" onclick="backToCategory()"></button>
+            <div class="step-container">
+                <div class="guide-step" data-step="1" style="display: block;">
+                    <div class="step-number">⚠️</div>
+                    <div class="step-title">과다 출혈 대응</div>
+                    <div class="step-visual">🩹</div>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">1</div>
+                            <div class="checklist-text"><strong>깨끗한 천으로 상처를 강하게 누르기</strong> (손가락으로도 가능)</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">2</div>
+                            <div class="checklist-text">5~10분 계속 누르기 (절대 떼지 않기)</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">3</div>
+                            <div class="checklist-text">출혈이 멈추지 않으면 위에 추가로 천 덧대기</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">4</div>
+                            <div class="checklist-text"><strong>119 신고</strong></div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 지혈 후 상처 부위를 심장보다 높게 유지하세요
+                    </div>
+                    <button class="emergency-call-btn" onclick="alert('119로 전화를 걸어주세요!')">☎️ 119 신고하기</button>
+                    <button class="btn btn-secondary" onclick="backToCategory()" style="margin-top: 20px;">뒤로가기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 고속도로 긴급상황 가이드 -->
+        <div class="screen" id="highwayScreen">
+            <button class="back-btn" onclick="backToCategory()"></button>
+            <div class="step-container">
+                <!-- Step 1: 차량 고장 -->
+                <div class="guide-step" data-step="1" style="display: block;">
+                    <div class="progress-bar">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">1단계</div>
+                    <div class="step-title">차량을 안전하게 정차</div>
+                    <div class="step-visual">🚙➡️🛣️</div>
+                    <div class="step-description">
+                        ✓ 서서히 속도를 줄이며 우측 갓길로 정차<br>
+                        ✓ 가능하면 가드레일 근처에 정차<br>
+                        ✓ 긴 거리에 걸쳐 정차 (급정차 금지)
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 차량 옆에 서면 안 됩니다! 뒤에서 오는 차량이 충돌할 수 있습니다.
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(1, 'highway')">다음 단계</button>
+                </div>
+
+                <!-- Step 2: 안전 신호 -->
+                <div class="guide-step" data-step="2" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">2단계</div>
+                    <div class="step-title">비상등 켜고 안전삼각대 설치</div>
+                    <div class="step-visual">⚠️</div>
+                    <div class="step-description">
+                        <strong>1. 비상등 켜기</strong><br>
+                        즉시 비상등(점멸) 버튼을 누르세요<br><br>
+                        <strong>2. 안전삼각대 설치</strong><br>
+                        • 차량으로부터 뒤쪽 <strong>100m 거리</strong>에 설치<br>
+                        • 야간/안개: <strong>200m</strong> 거리<br>
+                        • 도로 중앙선 방향으로 놓기
+                    </div>
+                    <div class="tip-box">
+                        💡 안전삼각대가 없으면 흙, 돌 등으로 도로에 표시하세요.
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(2, 'highway')">다음 단계</button>
+                </div>
+
+                <!-- Step 3: 승객 대피 -->
+                <div class="guide-step" data-step="3" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-number">3단계</div>
+                    <div class="step-title">모든 승객 도로 밖으로 대피</div>
+                    <div class="step-visual">🚶</div>
+                    <div class="step-description">
+                        ✓ 모든 승객을 차량에서 내리기<br>
+                        ✓ <strong>도로 반대편</strong> (왼쪽) 안전한 곳으로 이동<br>
+                        ✓ 차량과 최소 5m 이상 거리 유지<br>
+                        ✓ 가드레일 너머로 이동 (가능시)
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 차도에서 절대 머물면 안 됩니다! 높은 속도의 차량이 접근합니다.
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(3, 'highway')">다음 단계</button>
+                </div>
+
+                <!-- Step 4: 신고 -->
+                <div class="guide-step" data-step="4" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                    </div>
+                    <div class="step-number">4단계</div>
+                    <div class="step-title">도로교통공단 신고</div>
+                    <div class="step-visual">📞</div>
+                    <button class="emergency-call-btn" onclick="alert('도로교통공단(1588-8110)에 전화하거나 119에 신고하세요!')">☎️ 도로교통공단 (1588-8110)</button>
+                    <div class="step-description" style="margin-top: 16px;">
+                        <strong>신고할 정보:</strong><br>
+                        • 현재 위치 (고속도로명 + 진행 방향)<br>
+                        • 차량 상태 (고장/사고/화재 등)<br>
+                        • 부상자 여부<br>
+                        • 도움 필요 여부
+                    </div>
+                    <div class="tip-box">
+                        💡 고속도로 이정표를 보고 정확한 위치를 전달하세요.
+                    </div>
+                    <button class="btn btn-primary" onclick="resetHighway()">처음부터</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 화상/열상 가이드 -->
+        <div class="screen" id="burnScreen">
+            <button class="back-btn" onclick="backToCategory()"></button>
+            <div class="step-container">
+                <div class="guide-step" data-step="1" style="display: block;">
+                    <div class="step-number">🔥</div>
+                    <div class="step-title">화상/열상 응급처치</div>
+                    <div class="step-visual">💧</div>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">1</div>
+                            <div class="checklist-text"><strong>즉시 흐르는 찬물에 10~20분 식히기</strong></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">2</div>
+                            <div class="checklist-text">떨어진 옷은 무리하게 벗기지 않기</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">3</div>
+                            <div class="checklist-text">깨끗한 천으로 덮기 (습기 유지)</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">4</div>
+                            <div class="checklist-text">화상 부위를 심장보다 높게 올리기</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">5</div>
+                            <div class="checklist-text"><strong>119 신고</strong> (광범위 화상)</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 얼음/얼음물 직접 사용 금지! 찬 흐르는 물을 사용하세요.
+                    </div>
+                    <button class="emergency-call-btn" onclick="alert('119로 전화를 걸어주세요!')">☎️ 119 신고하기</button>
+                    <button class="btn btn-secondary" onclick="backToCategory()" style="margin-top: 20px;">뒤로가기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 골절/탈구 가이드 -->
+        <div class="screen" id="fractureScreen">
+            <button class="back-btn" onclick="backToCategory()"></button>
+            <div class="step-container">
+                <div class="guide-step" data-step="1" style="display: block;">
+                    <div class="step-number">🦴</div>
+                    <div class="step-title">골절/탈구 대응</div>
+                    <div class="step-visual">🔧</div>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">1</div>
+                            <div class="checklist-text"><strong>움직이지 않기</strong> - 환자와 부위를 고정</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">2</div>
+                            <div class="checklist-text">부상 부위에 얼음 또는 냉찜질 (천으로 감싸서)</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">3</div>
+                            <div class="checklist-text">부상 부위를 높게 유지하기</div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox">4</div>
+                            <div class="checklist-text"><strong>119 신고</strong></div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ 움직이게 하면 더 악화될 수 있습니다!
+                    </div>
+                    <button class="emergency-call-btn" onclick="alert('119로 전화를 걸어주세요!')">☎️ 119 신고하기</button>
+                    <button class="btn btn-secondary" onclick="backToCategory()" style="margin-top: 20px;">뒤로가기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cprStepCount = 0;
+        let timerInterval = null;
+
+        function selectCategory(category) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById(category + 'Screen');
+            if (screen) {
+                screen.classList.add('active');
+                // 첫 번째 단계로 리셋
+                showStep(screen, 1);
+            }
+        }
+
+        function backToCategory() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('categoryScreen').classList.add('active');
+        }
+
+        function showStep(container, stepNum) {
+            const steps = container.querySelectorAll('.guide-step');
+            steps.forEach(step => {
+                step.style.display = step.dataset.step == stepNum ? 'block' : 'none';
+            });
+        }
+
+        function nextStep(currentStep, category) {
+            const screen = document.getElementById(category + 'Screen');
+            showStep(screen, currentStep + 1);
+        }
+
+        function startCPRTimer() {
+            const startBtn = document.getElementById('startTimerBtn');
+            const timerDisplay = document.getElementById('timer');
+            
+            startBtn.textContent = '⏱️ 시작 중...';
+            startBtn.disabled = true;
+            
+            let count = 0;
+            const totalBeats = 30;
+            const beatsPerSecond = 100 / 60; // 100 BPM
+            const beatDuration = 600; // ms
+            
+            timerDisplay.innerHTML = `<div style="font-size: 14px; margin-bottom: 8px;">가슴압박 중...</div><div>${count}회 / ${totalBeats}회</div>`;
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                count++;
+                timerDisplay.innerHTML = `<div style="font-size: 14px; margin-bottom: 8px;">가슴압박 중...</div><div>${count}회 / ${totalBeats}회</div>`;
+                
+                if (count >= totalBeats) {
+                    clearInterval(timerInterval);
+                    timerDisplay.innerHTML = '✓ 완료!';
+                    startBtn.textContent = '⏱️ 다시 시작';
+                    startBtn.disabled = false;
+                }
+            }, beatDuration);
+        }
+
+        function resetCPR() {
+            if (timerInterval) clearInterval(timerInterval);
+            const screen = document.getElementById('cprScreen');
+            showStep(screen, 1);
+            document.getElementById('timer').textContent = '100 BPM';
+        }
+
+        function resetChoking() {
+            const screen = document.getElementById('chokingScreen');
+            showStep(screen, 1);
+        }
+
+        function resetHighway() {
+            const screen = document.getElementById('highwayScreen');
+            showStep(screen, 1);
+        }
+
+        function toggleCheckbox(element) {
+            element.classList.toggle('checked');
+        }
+    </script>
+</body>
+</html>

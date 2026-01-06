@@ -77,3 +77,22 @@ ThemeData createAppTheme() {
     ),
   );
 }
+
+class SituationTheme {
+  final Color primaryColor;
+  final Color backgroundColor;
+  final Color onPrimaryColor;
+
+  SituationTheme({
+    required this.primaryColor,
+    this.backgroundColor = AppColors.medicalWhite,
+    this.onPrimaryColor = AppColors.medicalWhite,
+  });
+
+  factory SituationTheme.fromColor(Color color) {
+    return SituationTheme(primaryColor: color);
+  }
+
+  Color get lightBackground => primaryColor.withOpacity(0.1);
+  Color get checkBackground => primaryColor.withOpacity(0.08);
+}
