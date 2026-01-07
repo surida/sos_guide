@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CPR Guide - Step 1</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Lexend -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff382e",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#23100f",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2f1a18",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        /* Custom scrollbar hide for cleaner look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center justify-center">
+<!-- Mobile Container -->
+<div class="relative flex h-full min-h-screen w-full max-w-md flex-col bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between px-4 py-3 bg-background-light dark:bg-background-dark z-20">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-gray-900 dark:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">CPR 가이드</h2>
+<button class="flex px-2 py-1 items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="text-primary text-base font-bold leading-normal tracking-[0.015em]">종료</span>
+</button>
+</header>
+<!-- Progress Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-2 py-4 px-4">
+<!-- Active Step -->
+<div class="h-2 w-8 rounded-full bg-primary transition-all duration-300"></div>
+<!-- Inactive Steps -->
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+</div>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-32 px-5">
+<!-- Headline -->
+<div class="pt-2 pb-6">
+<span class="text-primary font-bold text-sm tracking-widest uppercase mb-1 block">Step 1 / 6</span>
+<h1 class="text-gray-900 dark:text-white tracking-tight text-[28px] md:text-[32px] font-bold leading-tight text-left">
+                    주변 위험 확인 및 <br/>환자 반응 확인
+                </h1>
+</div>
+<!-- Illustration -->
+<div class="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 mb-8 relative group">
+<!-- Illustration Image -->
+<div class="w-full h-full bg-cover bg-center" data-alt="Illustration of medical responder checking patient responsiveness in a safe environment" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAnXp2td58iwjKDoTFSEgtzPVMNS5md0-oCVqMoi3O68VHchy1j6_7u2W356mRw0GMtnU9OmcHoIldH0H3y2plcNm4U6UeJ0IDhSZJYKnD48PgAxJD8gZTd4nWR8fNbba3dnBd0iAgo_9TqH07Flfbl6owwgiYldg-PdU9Iqwjf6nHOshlmcfXK-SxCAG3S-C2MtEo7wi3QsAwEJyOhkenzYv3iVBjHSXmhgHomSZRk6a8P6D9Yf8Da9tMv6-Wi1U0vXvqI1Q_t-jTr");'>
+</div>
+<!-- Gradient Overlay for better integration -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<!-- Instructions List -->
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 size-8 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+<span class="text-primary font-bold text-lg">1</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-white text-lg font-medium leading-snug">
+                            현장의 안전을 먼저 확인하세요.
+                        </p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 size-8 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+<span class="text-primary font-bold text-lg">2</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-white text-lg font-medium leading-snug">
+                            환자의 어깨를 가볍게 두드리며 큰 소리로 반응을 확인하세요.
+                        </p>
+<p class="mt-2 text-gray-500 dark:text-gray-400 text-base italic">
+                            "여보세요, 괜찮으세요?"
+                        </p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 size-8 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+<span class="text-primary font-bold text-lg">3</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-white text-lg font-medium leading-snug">
+                            동시에 환자의 호흡이 있는지 눈으로 확인합니다.
+                        </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (119 Call) -->
+<!-- Placed absolute relative to the container, floating above the bottom bar area -->
+<button aria-label="Call 119" class="absolute bottom-24 right-5 z-30 group flex flex-col items-center justify-center size-16 rounded-full bg-primary text-white shadow-[0_8px_20px_rgba(255,56,46,0.4)] border-4 border-white dark:border-[#23100f] hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px] leading-none mb-0.5">call</span>
+<span class="text-[10px] font-bold leading-none">119</span>
+</button>
+<!-- Fixed Bottom Action Bar -->
+<div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark z-20 pb-8">
+<button class="w-full h-14 bg-primary hover:bg-red-600 text-white text-lg font-bold rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                다음
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

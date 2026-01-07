@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CPR Step: Continue CPR</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff382e",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#23100f",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#361e1d",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', 'Noto Sans', sans-serif; }
+        /* Pulse animation for the heart beat visual */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 1.2s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#181110] dark:text-white transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-surface-light dark:bg-background-dark shadow-2xl">
+<!-- Header Bar -->
+<div class="flex items-center bg-surface-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-20 backdrop-blur-md bg-opacity-95 dark:bg-opacity-95">
+<button aria-label="Go back" class="text-primary flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined" data-size="24px">arrow_back</span>
+</button>
+<h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">CPR 가이드</h2>
+</div>
+<!-- Page Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-2 py-3 bg-surface-light dark:bg-background-dark z-10">
+<div class="h-2 w-2 rounded-full bg-[#e7dbda] dark:bg-white/20"></div>
+<div class="h-2 w-2 rounded-full bg-[#e7dbda] dark:bg-white/20"></div>
+<div class="h-2 w-2 rounded-full bg-[#e7dbda] dark:bg-white/20"></div>
+<!-- Active Step: Red and elongated slightly to show current status -->
+<div class="h-2 w-6 rounded-full bg-primary shadow-[0_0_10px_rgba(255,56,46,0.5)]"></div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 flex flex-col px-5 pb-32 pt-2">
+<!-- Headline Text -->
+<h1 class="text-[#181110] dark:text-white tracking-tight text-[28px] font-bold leading-[1.2] text-center pb-6 pt-2">
+                구급대원 도착 시까지<br/>
+<span class="text-primary">CPR 지속</span>
+</h1>
+<!-- Instructional Illustration -->
+<div class="relative w-full aspect-[4/3] bg-gray-100 dark:bg-surface-dark rounded-2xl overflow-hidden mb-6 shadow-inner border border-gray-100 dark:border-white/5">
+<!-- Image with data-alt -->
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Abstract illustration of hands performing CPR chest compressions on a silhouette figure" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnhaR7h3NGmPJoYw3XEc_JP9gOZy7YcWGZQsRS7WK3bRjoqcSg2iDA4MINt0U9qTs0612IiH17tE5MTuT4PDnia81HuI6DL0VU0TDV1_BWDUcJ2VweGZLPOKtv9zRR128SMuCi_VNGQYw3X3jsksdg_Ot64wwHqSRMTisK8hN87VFY_XGvk70_X-w-7h2aW0iw2Vx59AYWyVSXNjfssCXENs9emX8x-2vuONmw_gF9i9F5jInaR4nSig9dpsnWnzlyw92_q564jORP");'>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+</div>
+<!-- Rhythm Indicator Overlay -->
+<div class="absolute bottom-3 right-3 bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-sm border border-primary/20 rounded-lg px-3 py-1.5 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl animate-heartbeat">ecg_heart</span>
+<span class="text-xs font-bold text-primary tracking-wide">100-120 BPM</span>
+</div>
+</div>
+<!-- Body Text / Key Instructions -->
+<div class="flex flex-col gap-3">
+<!-- Instruction Card 1 -->
+<div class="flex gap-4 p-4 rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/10">
+<div class="shrink-0 size-8 rounded-full bg-primary/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">priority_high</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base text-[#181110] dark:text-white mb-0.5">멈추지 마세요</span>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-normal">
+                            구급대원이 도착할 때까지 가슴압박을 계속하세요. 깊고 강하게 눌러주세요.
+                        </p>
+</div>
+</div>
+<!-- Instruction Card 2 -->
+<div class="flex gap-4 p-4 rounded-xl bg-gray-50 dark:bg-surface-dark border border-gray-100 dark:border-white/5">
+<div class="shrink-0 size-8 rounded-full bg-gray-200 dark:bg-white/10 text-gray-600 dark:text-gray-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">cached</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base text-[#181110] dark:text-white mb-0.5">구조자 교대</span>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-normal">
+                            다른 구조자가 있다면 피로를 줄이기 위해 2분마다 역할을 교대하세요.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Button (Sticky) -->
+<div class="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-white via-white to-transparent dark:from-background-dark dark:via-background-dark pt-10 max-w-md mx-auto z-30">
+<button class="w-full h-14 bg-primary hover:bg-red-600 active:bg-red-700 text-white text-lg font-bold rounded-lg shadow-lg shadow-primary/30 flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]">
+<span>완료</span>
+<span class="material-symbols-outlined">check</span>
+</button>
+</div>
+<!-- Emergency Call FAB -->
+<a class="fixed bottom-24 right-5 z-40 group" href="tel:119">
+<div class="relative flex items-center justify-center">
+<!-- Ping effect -->
+<span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-20 animate-ping"></span>
+<!-- Main FAB -->
+<button class="relative size-16 bg-primary rounded-full shadow-xl flex flex-col items-center justify-center border-4 border-white dark:border-[#2a1514] transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-white text-2xl mb-[-2px]">call</span>
+<span class="text-[10px] font-black text-white leading-none">119</span>
+</button>
+</div>
+</a>
+</div>
+</body></html>

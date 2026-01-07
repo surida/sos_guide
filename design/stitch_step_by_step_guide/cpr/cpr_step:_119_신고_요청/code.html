@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CPR Guide - Call 119</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff3d33", // Vital Red
+                        "background-light": "#ffffff",
+                        "background-dark": "#181110",
+                        "surface-light": "#f8f5f5",
+                        "surface-dark": "#23100f",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans KR", "sans-serif"],
+                        "body": ["Noto Sans KR", "Lexend", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#181110] dark:text-white font-display transition-colors duration-200">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pb-2 z-10 bg-background-light dark:bg-background-dark">
+<button class="flex size-12 shrink-0 items-center justify-center rounded-full active:bg-surface-light dark:active:bg-surface-dark transition-colors text-[#181110] dark:text-white">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">심폐소생술 가이드</h2>
+</header>
+<!-- Progress Indicator -->
+<div class="flex w-full flex-row items-center justify-center gap-2 py-4 px-6">
+<div class="h-2 w-2 rounded-full bg-surface-light dark:bg-gray-700"></div>
+<!-- Active Step -->
+<div class="h-2 w-8 rounded-full bg-primary transition-all duration-300"></div>
+<div class="h-2 w-2 rounded-full bg-surface-light dark:bg-gray-700"></div>
+<div class="h-2 w-2 rounded-full bg-surface-light dark:bg-gray-700"></div>
+<div class="h-2 w-2 rounded-full bg-surface-light dark:bg-gray-700"></div>
+</div>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar flex flex-col px-6 pb-32">
+<!-- Headline -->
+<div class="mt-2 mb-6 text-center">
+<h1 class="text-3xl font-extrabold leading-tight text-[#181110] dark:text-white tracking-tight">
+                    119 신고 요청
+                </h1>
+<p class="text-gray-500 dark:text-gray-400 mt-2 text-sm font-medium">Step 2 / 5</p>
+</div>
+<!-- Hero Illustration -->
+<div class="w-full aspect-[4/3] rounded-2xl bg-surface-light dark:bg-surface-dark flex items-center justify-center overflow-hidden mb-8 relative shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Placeholder for vector illustration -->
+<div class="w-full h-full bg-center bg-contain bg-no-repeat" data-alt="Illustration of a person pointing clearly at a bystander to call emergency services" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfecNyJKILVRzojjYtKilrLYezMLLZfOQZsLaPQR4Pt0xTlv35210VSOgtytoxo_hF6tA8tOKiFB7KK2qSf5_flyR_Jz6pEhdFTvH72c5Xugfpf09TuDwU5aF4Rtf_mE-rJsMsZH-qw1GsbThVQZWnZFEYO_mxb5x0IjzjHHILxvHVIiUmAgq6Ef1YPNGdCa61H-aXYLrlDLJ5K0U1IBr5G5l6h8JTFv80WZ8MB_WH1kSFHS-voKkPzOMDQ0o3ESbcDvRHTd5-O_WB'); opacity: 0.9;">
+</div>
+<!-- Overlay gradient for text readability if needed -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none"></div>
+</div>
+<!-- Instructional Text -->
+<div class="flex flex-col gap-6">
+<!-- Instruction 1 -->
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">1</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-lg text-[#181110] dark:text-white">특정인을 지목하세요</h3>
+<p class="text-gray-600 dark:text-gray-300 text-base leading-relaxed font-body">
+                            주변에 사람이 있다면 <span class="font-bold text-primary">한 사람을 정확히 가리키며</span> 119 신고를 부탁하세요.
+                        </p>
+</div>
+</div>
+<!-- Instruction 2 -->
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">2</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-lg text-[#181110] dark:text-white">AED 요청</h3>
+<p class="text-gray-600 dark:text-gray-300 text-base leading-relaxed font-body">
+                            신고 요청과 동시에 <span class="font-bold text-[#181110] dark:text-white">자동심장충격기(AED)</span>도 함께 가져오라고 말하세요.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Additional Tip Card -->
+<div class="mt-8 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl border border-yellow-100 dark:border-yellow-800/30 flex gap-3 items-start">
+<span class="material-symbols-outlined text-yellow-600 dark:text-yellow-500 shrink-0">info</span>
+<p class="text-sm text-yellow-800 dark:text-yellow-200 font-medium leading-normal">
+                    주변에 아무도 없다면, 스피커폰으로 119에 신고하며 심폐소생술을 준비하세요.
+                </p>
+</div>
+</main>
+<!-- Floating Action Button (Emergency Call) -->
+<button class="absolute bottom-[6.5rem] right-5 size-16 bg-primary rounded-full shadow-lg shadow-primary/30 flex items-center justify-center z-20 border-[3px] border-white dark:border-background-dark active:scale-95 transition-transform group">
+<span class="material-symbols-outlined text-white text-3xl group-hover:animate-pulse">call</span>
+<span class="sr-only">Call 119</span>
+</button>
+<!-- Bottom Action Bar -->
+<div class="absolute bottom-0 left-0 w-full bg-white dark:bg-background-dark p-4 pt-2 border-t border-gray-100 dark:border-gray-800 z-10 pb-8">
+<button class="w-full h-14 bg-primary hover:bg-red-600 text-white font-bold text-lg rounded-xl shadow-md shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                다음 단계
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

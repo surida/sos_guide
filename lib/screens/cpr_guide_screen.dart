@@ -1,0 +1,536 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:async';
+import '../utils/constants.dart';
+
+/// CPR Guide Screen - Redesigned Step-by-Step Layout
+///
+/// This screen follows the new design pattern from design/stitch_step_by_step_guide/cpr/
+/// with dot progress indicator, numbered lists, and large circular BPM metronome.
+class CprGuideScreen extends StatefulWidget {
+  const CprGuideScreen({super.key});
+
+  @override
+  State<CprGuideScreen> createState() => _CprGuideScreenState();
+}
+
+class _CprGuideScreenState extends State<CprGuideScreen> {
+  int _currentStepIndex = 0;
+
+  // BPM Metronome state (for Step 4 - Chest Compression)
+  Timer? _metronomeTimer;
+  bool _isMetronomeRunning = false;
+  bool _isPulse = false;
+  int _compressionCount = 0;
+  final int _targetBpm = 110;
+
+  final List<CprStep> _steps = [
+    CprStep(
+      stepNumber: 1,
+      totalSteps: 6,
+      title: '주변 위험 확인 및\n환자 반응 확인',
+      instructions: [
+        CprInstruction(number: 1, text: '주변 상황의 위험성을 확인합니다.'),
+        CprInstruction(
+          number: 2,
+          text: '환자의 어깨를 가볍게 두드리며 물어봅니다.',
+          dialogue: '"여보세요, 괜찮으세요?"',
+        ),
+        CprInstruction(number: 3, text: '반응이 없다면 심정지 가능성이 높습니다.'),
+      ],
+      imageAsset: 'assets/images/cpr_illustrations/step1.png',
+    ),
+    CprStep(
+      stepNumber: 2,
+      totalSteps: 6,
+      title: '119 신고 요청',
+      instructions: [
+        CprInstruction(number: 1, text: '큰 소리로 주변 사람에게 119 신고를 요청합니다.'),
+        CprInstruction(number: 2, text: '주변에 아무도 없다면 직접 119에 신고합니다.'),
+        CprInstruction(number: 3, text: '심장충격기(AED)가 있다면 즉시 가져옵니다.'),
+      ],
+      imageAsset: 'assets/images/cpr_illustrations/step2.png',
+    ),
+    CprStep(
+      stepNumber: 3,
+      totalSteps: 6,
+      title: '가슴 압박 준비',
+      instructions: [
+        CprInstruction(number: 1, text: '환자를 단단하고 평평한 바닥에 눕힙니다.'),
+        CprInstruction(number: 2, text: '가슴뼈(흉골) 아래쪽 절반 위치를 확인합니다.'),
+        CprInstruction(number: 3, text: '깍지 낀 두 손의 손바닥 뒤꿈치를 위치시킵니다.'),
+      ],
+      imageAsset: 'assets/images/cpr_illustrations/step3.png',
+    ),
+    CprStep(
+      stepNumber: 4,
+      totalSteps: 6,
+      title: '가슴 압박 실행',
+      instructions: [
+        CprInstruction(number: 1, text: '양팔을 쭉 편 상태로 체중을 실어 압박합니다.'),
+        CprInstruction(number: 2, text: '분당 100~120회 속도로 강하고 빠르게 압박합니다.'),
+        CprInstruction(number: 3, text: '약 5cm 깊이로 30회 압박을 시행합니다.'),
+      ],
+      imageAsset: 'assets/images/cpr_illustrations/step4.png',
+      hasMetronome: true,
+    ),
+    CprStep(
+      stepNumber: 5,
+      totalSteps: 6,
+      title: '기도 개방 및 인공호흡',
+      instructions: [
+        CprInstruction(number: 1, text: '머리를 젖히고 턱을 들어 기도를 확보합니다.'),
+        CprInstruction(number: 2, text: '코를 막고 입을 완전히 덮어 숨을 불어넣습니다.'),
+        CprInstruction(number: 3, text: '가슴이 올라올 정도로 1초간 2회 실시합니다.'),
+      ],
+      imageAsset: 'assets/images/cpr_illustrations/step5.png',
+    ),
+    CprStep(
+      stepNumber: 6,
+      totalSteps: 6,
+      title: 'CPR 지속',
+      instructions: [
+        CprInstruction(number: 1, text: '30회 가슴압박과 2회 인공호흡을 반복합니다.'),
+        CprInstruction(number: 2, text: '구조자가 2명 이상이면 2분마다 교대합니다.'),
+        CprInstruction(number: 3, text: '119 구급대가 도착할 때까지 계속합니다.'),
+      ],
+      imageAsset: 'assets/images/cpr_illustrations/step6.png',
+    ),
+  ];
+
+  CprStep get _currentStep => _steps[_currentStepIndex];
+  bool get _isLastStep => _currentStepIndex == _steps.length - 1;
+
+  @override
+  void dispose() {
+    _stopMetronome();
+    super.dispose();
+  }
+
+  void _startMetronome() {
+    if (_isMetronomeRunning) return;
+
+    setState(() {
+      _isMetronomeRunning = true;
+      _compressionCount = 0;
+    });
+
+    final intervalMs = (60000 / _targetBpm).round();
+
+    _metronomeTimer = Timer.periodic(Duration(milliseconds: intervalMs), (
+      timer,
+    ) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+
+      setState(() {
+        _isPulse = true;
+        _compressionCount++;
+      });
+
+      HapticFeedback.selectionClick();
+
+      Future.delayed(const Duration(milliseconds: 150), () {
+        if (mounted) setState(() => _isPulse = false);
+      });
+
+      if (_compressionCount >= 30) {
+        _stopMetronome();
+        _showCompletionDialog();
+      }
+    });
+  }
+
+  void _stopMetronome() {
+    _metronomeTimer?.cancel();
+    setState(() => _isMetronomeRunning = false);
+  }
+
+  void _resetMetronome() {
+    _stopMetronome();
+    setState(() => _compressionCount = 0);
+  }
+
+  void _showCompletionDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('30회 압박 완료'),
+        content: const Text('이제 인공호흡 2회를 실시하세요.'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _resetMetronome();
+            },
+            child: const Text('확인'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _call119() {
+    // URL launcher implementation
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('119에 전화를 겁니다...')));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildHeader(),
+            _buildDotProgress(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 16),
+                      _buildStepLabel(),
+                      const SizedBox(height: 8),
+                      _buildTitle(),
+                      const SizedBox(height: 24),
+                      // For Step 4, show metronome instead of image
+                      if (_currentStep.hasMetronome)
+                        _buildMetronome()
+                      else
+                        _buildImage(),
+                      const SizedBox(height: 24),
+                      _buildInstructions(),
+                      const SizedBox(height: 100),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: _buildNextButton(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.pop(context),
+          ),
+          const Expanded(
+            child: Text(
+              'CPR 가이드',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
+          TextButton(
+            onPressed: _call119,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.alertRed,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+            ),
+            child: const Text(
+              '119 호출',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDotProgress() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List.generate(_steps.length, (index) {
+          final isActive = index == _currentStepIndex;
+          final isCompleted = index < _currentStepIndex;
+
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            width: isActive ? 32 : 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: isActive || isCompleted
+                  ? AppColors.alertRed
+                  : Colors.grey[300],
+              borderRadius: BorderRadius.circular(4),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _buildStepLabel() {
+    return Text(
+      'STEP ${_currentStep.stepNumber} / ${_currentStep.totalSteps}',
+      style: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.bold,
+        color: AppColors.alertRed,
+        letterSpacing: 1.2,
+      ),
+    );
+  }
+
+  Widget _buildTitle() {
+    return Text(
+      _currentStep.title,
+      style: const TextStyle(
+        fontSize: 28,
+        fontWeight: FontWeight.bold,
+        height: 1.3,
+      ),
+    );
+  }
+
+  Widget _buildImage() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        height: 240, // Limit height to save vertical space
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Colors.grey[50], // Light background for better contrast
+        ),
+        child: Image.asset(
+          _currentStep.imageAsset,
+          fit: BoxFit.contain, // Ensure full illustration is visible
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              height: 200,
+              color: Colors.grey[200],
+              child: const Center(
+                child: Icon(
+                  Icons.image_not_supported,
+                  size: 64,
+                  color: Colors.grey,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInstructions() {
+    return Column(
+      children: _currentStep.instructions.map((instruction) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: AppColors.alertRed,
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Text(
+                    '${instruction.number}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      instruction.text,
+                      style: const TextStyle(fontSize: 16, height: 1.5),
+                    ),
+                    if (instruction.dialogue != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        instruction.dialogue!,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontStyle: FontStyle.italic,
+                          color: Colors.grey[600],
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildMetronome() {
+    return Column(
+      children: [
+        // Fixed height container to prevent bouncing layout shift
+        SizedBox(
+          height: 200,
+          child: Center(
+            child: GestureDetector(
+              onTap: _isMetronomeRunning ? _stopMetronome : _startMetronome,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                width: _isPulse ? 200 : 180,
+                height: _isPulse ? 200 : 180,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.alertRed,
+                  boxShadow: _isPulse
+                      ? [
+                          BoxShadow(
+                            color: AppColors.alertRed.withOpacity(0.4),
+                            blurRadius: 30,
+                            spreadRadius: 10,
+                          ),
+                        ]
+                      : [],
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        _isMetronomeRunning ? Icons.pause : Icons.favorite,
+                        color: Colors.white,
+                        size: 48,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '$_targetBpm BPM',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '$_compressionCount / 30',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (_compressionCount > 0)
+          TextButton.icon(
+            onPressed: _resetMetronome,
+            icon: const Icon(Icons.refresh),
+            label: const Text('다시 시작'),
+            style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildNextButton() {
+    return Container(
+      width: MediaQuery.of(context).size.width - 48,
+      height: 56,
+      margin: const EdgeInsets.only(bottom: 16),
+      child: ElevatedButton(
+        onPressed: () {
+          if (_isLastStep) {
+            Navigator.pop(context);
+          } else {
+            setState(() => _currentStepIndex++);
+          }
+        },
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.alertRed,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          elevation: 4,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              _isLastStep ? '완료' : '다음 단계',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            if (!_isLastStep) ...[
+              const SizedBox(width: 8),
+              const Icon(Icons.arrow_forward, size: 24),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// Data Models
+class CprStep {
+  final int stepNumber;
+  final int totalSteps;
+  final String title;
+  final List<CprInstruction> instructions;
+  final String imageAsset;
+  final bool hasMetronome;
+
+  CprStep({
+    required this.stepNumber,
+    required this.totalSteps,
+    required this.title,
+    required this.instructions,
+    required this.imageAsset,
+    this.hasMetronome = false,
+  });
+}
+
+class CprInstruction {
+  final int number;
+  final String text;
+  final String? dialogue;
+
+  CprInstruction({required this.number, required this.text, this.dialogue});
+}

@@ -81,6 +81,7 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
+    - assets/images/cpr_illustrations/
     - assets/audio/
 
   # An image asset can refer to one or more resolution-specific "variants", see
