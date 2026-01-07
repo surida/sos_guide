@@ -20,49 +20,62 @@ class EmergencyCallButton extends StatelessWidget {
     // Using a simple phone icon for now, but wrapped in a distinctive circular container
     // Positioned slightly higher (bottom padding handled by Padding widget where used, or we can use margin here)
 
+    final VoidCallback onTap = () => _showCallDialog(context);
+    final VoidCallback? onLongPress = customContact != null
+        ? () => _callNumber(context, customContact!)
+        : null;
+
     return Padding(
       padding: const EdgeInsets.only(
         bottom: 80.0,
       ), // Raise position significantly to avoid bottom nav bar
-      child: GestureDetector(
-        onTap: () => _showCallDialog(context),
-        onLongPress: customContact != null
-            ? () => _callNumber(context, customContact!)
-            : null,
-        child: Container(
-          width:
-              64, // Slightly smaller than extended FAB but large enough for tap
-          height: 64,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
-            border: Border.all(
-              color: borderColor ?? Colors.white.withOpacity(0.5),
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.alertRed.withOpacity(0.4),
-                blurRadius: 10,
-                spreadRadius: 2,
-                offset: const Offset(0, 4),
+      child: Semantics(
+        button: true,
+        label: '119 긴급 신고',
+        hint: '누르면 119 연결 확인창이 뜹니다',
+        onLongPressHint:
+            customContact != null ? '등록된 비상 연락처로 바로 전화하려면 길게 누르세요' : null,
+        onTap: onTap,
+        onLongPress: onLongPress,
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: Container(
+            width:
+                64, // Slightly smaller than extended FAB but large enough for tap
+            height: 64,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
+              border: Border.all(
+                color: borderColor ?? Colors.white.withOpacity(0.5),
+                width: 2,
               ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
-              Icon(Icons.phone_in_talk, color: Colors.white, size: 28),
-              SizedBox(height: 2),
-              Text(
-                '119',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.alertRed.withOpacity(0.4),
+                  blurRadius: 10,
+                  spreadRadius: 2,
+                  offset: const Offset(0, 4),
                 ),
-              ),
-            ],
+              ],
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(Icons.phone_in_talk, color: Colors.white, size: 28),
+                SizedBox(height: 2),
+                Text(
+                  '119',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
