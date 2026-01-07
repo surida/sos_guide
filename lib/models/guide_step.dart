@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 @immutable
 class GuideStep {
   final int order;
+  final String title; // Added title field
   final String text;
   final String image;
   final String voice;
@@ -12,6 +13,7 @@ class GuideStep {
 
   const GuideStep({
     required this.order,
+    this.title = '', // Default to empty string
     required this.text,
     required this.image,
     required this.voice,
@@ -23,6 +25,7 @@ class GuideStep {
   factory GuideStep.fromJson(Map<String, dynamic> json) {
     return GuideStep(
       order: json['order'] as int,
+      title: json['title'] as String? ?? '', // Handle missing title
       text: json['text'] as String,
       image: json['image'] as String,
       voice: json['voice'] as String? ?? '',
@@ -35,6 +38,7 @@ class GuideStep {
   Map<String, dynamic> toJson() {
     return {
       'order': order,
+      'title': title,
       'text': text,
       'image': image,
       'voice': voice,

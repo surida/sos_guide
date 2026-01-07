@@ -108,9 +108,21 @@ class _GuideScreenState extends State<GuideScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.situation.title,
+                  _currentStep.title.isNotEmpty
+                      ? _currentStep.title
+                      : widget.situation.title,
                   style: Theme.of(context).textTheme.displayLarge,
                 ),
+                if (_currentStep.title.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    widget.situation.title,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.softText,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSizes.paddingSmall),
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -163,15 +175,37 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 
   Widget _buildImageSection() {
+    // Determine scale and offset based on specific steps to center content
+    double scale = 1.0;
+    double offsetX = 0.0;
+    double offsetY = 0.0;
+
+    if (widget.situation.id == 's_cpr') {
+      if (_currentStepIndex == 0 ||
+          _currentStepIndex == 2 ||
+          _currentStepIndex == 4) {
+        scale = 1.1;
+        offsetX = 30.0;
+        offsetY = 15.0;
+      }
+    }
+
     return Container(
       height: 250,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: widget.situation.color.withOpacity(0.1),
+        color: Colors.white,
         borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: _currentStep.image.isNotEmpty
           ? ClipRRect(
@@ -179,12 +213,20 @@ class _GuideScreenState extends State<GuideScreen> {
                 bottomLeft: Radius.circular(24),
                 bottomRight: Radius.circular(24),
               ),
-              child: Image.asset(
-                _currentStep.image,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return _buildPlaceholderImage();
-                },
+              child: Transform.translate(
+                offset: Offset(offsetX, offsetY),
+                child: Transform.scale(
+                  scale: scale,
+                  child: Image.asset(
+                    _currentStep.image,
+                    fit: BoxFit.contain,
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    errorBuilder: (context, error, stackTrace) {
+                      return _buildPlaceholderImage();
+                    },
+                  ),
+                ),
               ),
             )
           : _buildPlaceholderImage(),
