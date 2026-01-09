@@ -174,33 +174,24 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             _buildHeader(),
             _buildDotProgress(),
             Expanded(
-              child: Stack(
-                children: [
-                  SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const SizedBox(height: 16),
-                          _buildStepLabel(),
-                          const SizedBox(height: 8),
-                          _buildTitle(),
-                          const SizedBox(height: 24),
-                          _buildImage(),
-                          const SizedBox(height: 24),
-                          _buildInstructions(),
-                          const SizedBox(height: 100),
-                        ],
-                      ),
-                    ),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 16),
+                      _buildStepLabel(),
+                      const SizedBox(height: 8),
+                      _buildTitle(),
+                      const SizedBox(height: 24),
+                      _buildImage(),
+                      const SizedBox(height: 24),
+                      _buildInstructions(),
+                      const SizedBox(height: 100),
+                    ],
                   ),
-                  Positioned(
-                    top: 0,
-                    right: 24,
-                    child: _buildFloatingModeSwitch(),
-                  ),
-                ],
+                ),
               ),
             ),
           ],
@@ -208,66 +199,6 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
       ),
       floatingActionButton: _buildNextButton(),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-    );
-  }
-
-  Widget _buildFloatingModeSwitch() {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () {
-          setState(() {
-            _isInfantMode = !_isInfantMode;
-            _currentStepIndex = 0;
-          });
-        },
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.9),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: _isInfantMode
-                  ? AppColors.trustBlue
-                  : AppColors.cautionOrange,
-              width: 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 4,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                _isInfantMode ? Icons.child_care : Icons.person,
-                size: 16,
-                color: _isInfantMode
-                    ? AppColors.trustBlue
-                    : AppColors.cautionOrange,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                _isInfantMode ? '영아(<1세) 모드' : '성인/소아 모드',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: _isInfantMode
-                      ? AppColors.trustBlue
-                      : AppColors.cautionOrange,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Icon(Icons.swap_horiz, size: 16, color: Colors.grey[500]),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
