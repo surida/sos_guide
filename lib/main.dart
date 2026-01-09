@@ -6,6 +6,7 @@ import 'providers/settings_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/cpr_guide_screen.dart';
+import 'screens/choking_guide_screen.dart';
 import 'screens/settings_screen.dart';
 import 'utils/constants.dart';
 import 'utils/theme.dart';
@@ -45,6 +46,8 @@ class SOSGuideApp extends StatelessWidget {
         );
       case '/cpr_guide':
         return MaterialPageRoute(builder: (_) => const CprGuideScreen());
+      case '/choking_guide':
+        return MaterialPageRoute(builder: (_) => const ChokingGuideScreen());
       case '/settings':
         return MaterialPageRoute(builder: (_) => const SettingsScreen());
       default:

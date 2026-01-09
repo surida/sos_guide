@@ -156,9 +156,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToGuide(BuildContext context, Situation situation) {
-    // Route CPR to new dedicated screen
+    // Route specialized guides to dedicated screens
     if (situation.id == 's_cpr') {
       Navigator.pushNamed(context, '/cpr_guide');
+    } else if (situation.id == 's_choking') {
+      Navigator.pushNamed(context, '/choking_guide');
     } else {
       Navigator.pushNamed(context, '/guide', arguments: situation);
     }
