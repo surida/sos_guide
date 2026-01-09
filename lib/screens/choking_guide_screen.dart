@@ -66,10 +66,11 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ChokingInstruction(
               number: 2,
               text: '환자의 의식이 없어진 경우에는 환자를 눕힌 상태에서 심폐소생술을 시행해야 합니다.',
+              actionRoute: '/cpr_guide',
+              actionLabel: 'CPR 이동',
             ),
           ],
           imageAsset: 'assets/images/heimlich_illustrations/step4.png',
-          cprRoute: '/cpr_guide',
         ),
       ];
     } else {
@@ -133,6 +134,8 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ChokingInstruction(
               number: 2,
               text: '환자가 의식을 잃으면 즉시 심폐소생술(CPR)을 시행하세요.',
+              actionRoute: '/cpr_guide',
+              actionLabel: 'CPR 이동',
             ),
             ChokingInstruction(
               number: 3,
@@ -140,7 +143,6 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ),
           ],
           imageAsset: 'assets/images/heimlich_illustrations/step3.jpg',
-          cprRoute: '/cpr_guide',
         ),
       ];
     }
@@ -390,69 +392,103 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
 
   Widget _buildInstructions() {
     return Column(
-      children: [
-        ..._currentStep.instructions.map((instruction) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: AppColors.airwayBlue,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Text(
-                      '${instruction.number}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
+      children: _currentStep.instructions.map((instruction) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: AppColors.airwayBlue,
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Text(
+                    '${instruction.number}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    instruction.text,
-                    style: const TextStyle(fontSize: 16, height: 1.5),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: instruction.text,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          height: 1.5,
+                          color: Colors.black,
+                        ),
+                      ),
+                      if (instruction.actionRoute != null) ...[
+                        const WidgetSpan(child: SizedBox(width: 8)),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                instruction.actionRoute!,
+                              );
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.alertRed,
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.alertRed.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                    blurRadius: 4,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.favorite,
+                                    size: 12,
+                                    color: Colors.white,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    instruction.actionLabel ?? 'CPR',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                ),
-              ],
-            ),
-          );
-        }),
-        if (_currentStep.cprRoute != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.pushNamed(context, _currentStep.cprRoute!);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.alertRed, // CPR Color
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 2,
-                ),
-                icon: const Icon(Icons.favorite, size: 24),
-                label: const Text(
-                  '심폐소생술(CPR) 바로가기',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
-            ),
+            ],
           ),
-      ],
+        );
+      }).toList(),
     );
   }
 
@@ -501,7 +537,6 @@ class ChokingStep {
   final String title;
   final List<ChokingInstruction> instructions;
   final String imageAsset;
-  final String? cprRoute;
 
   ChokingStep({
     required this.stepNumber,
@@ -509,13 +544,19 @@ class ChokingStep {
     required this.title,
     required this.instructions,
     required this.imageAsset,
-    this.cprRoute,
   });
 }
 
 class ChokingInstruction {
   final int number;
   final String text;
+  final String? actionRoute;
+  final String? actionLabel;
 
-  ChokingInstruction({required this.number, required this.text});
+  ChokingInstruction({
+    required this.number,
+    required this.text,
+    this.actionRoute,
+    this.actionLabel,
+  });
 }
