@@ -13,16 +13,10 @@ class ChokingGuideScreen extends StatefulWidget {
 
 class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
   int _currentStepIndex = 0;
-  late bool _isInfantMode; // false = Adult/Child (>1yr), true = Infant (<1yr)
 
   @override
-  void initState() {
-    super.initState();
-    _isInfantMode = widget.isInfantMode;
-  }
-
   List<ChokingStep> get _steps {
-    if (_isInfantMode) {
+    if (widget.isInfantMode) {
       // Infant Mode (< 1yr)
       return [
         ChokingStep(

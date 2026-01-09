@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../utils/constants.dart';
-import 'choking_guide_screen.dart';
+
 
 class ChokingSelectionScreen extends StatelessWidget {
   const ChokingSelectionScreen({super.key});
@@ -95,11 +95,10 @@ class ChokingSelectionScreen extends StatelessWidget {
       elevation: 2,
       child: InkWell(
         onTap: () {
-          Navigator.push(
+          Navigator.pushNamed(
             context,
-            MaterialPageRoute(
-              builder: (context) => ChokingGuideScreen(isInfantMode: isInfant),
-            ),
+            '/choking_guide',
+            arguments: {'isInfant': isInfant},
           );
         },
         borderRadius: BorderRadius.circular(24),
