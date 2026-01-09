@@ -4,7 +4,8 @@ import '../utils/constants.dart';
 
 /// Choking Guide Screen - Based on CPR Guide Design
 class ChokingGuideScreen extends StatefulWidget {
-  const ChokingGuideScreen({super.key});
+  final bool isInfantMode;
+  const ChokingGuideScreen({super.key, required this.isInfantMode});
 
   @override
   State<ChokingGuideScreen> createState() => _ChokingGuideScreenState();
@@ -12,8 +13,13 @@ class ChokingGuideScreen extends StatefulWidget {
 
 class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
   int _currentStepIndex = 0;
-  bool _isInfantMode =
-      false; // false = Adult/Child (>1yr), true = Infant (<1yr)
+  late bool _isInfantMode; // false = Adult/Child (>1yr), true = Infant (<1yr)
+
+  @override
+  void initState() {
+    super.initState();
+    _isInfantMode = widget.isInfantMode;
+  }
 
   List<ChokingStep> get _steps {
     if (_isInfantMode) {
