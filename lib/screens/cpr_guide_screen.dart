@@ -32,7 +32,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
       CprStep(
         stepNumber: 1,
         totalSteps: totalSteps,
-        title: '주변 위험 확인 및\n환자 반응 확인',
+        title: '환자 반응 확인',
         instructions: [
           CprInstruction(number: 1, text: '주변 상황의 위험성을 확인합니다.'),
           CprInstruction(
