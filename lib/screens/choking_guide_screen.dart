@@ -27,73 +27,48 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
       return [
         ChokingStep(
           stepNumber: 1,
-          totalSteps: 4,
-          title: '자세 잡기',
-          instructions: [
-            ChokingInstruction(
-              number: 1,
-              text: '구조자의 팔 위에 아이의 얼굴이 아래를 향하도록 올려 떠받칩니다.',
-            ),
-            ChokingInstruction(number: 2, text: '아이의 얼굴이 가슴보다 낮은 위치에 오도록 합니다.'),
-            ChokingInstruction(
-              number: 3,
-              text: '턱을 단단히 지지하되 목을 조르지 않도록 주의하세요.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/heimlich_illustrations/step1.png', // Reusing step1 or placeholder
-        ),
-        ChokingStep(
-          stepNumber: 2,
-          totalSteps: 4,
+          totalSteps: 3,
           title: '등 두드리기 5회',
           instructions: [
             ChokingInstruction(
               number: 1,
-              text: '손바닥 꿈치로 아이의 양쪽 날개뼈 사이를 5번 연속해서 두드립니다.',
+              text:
+                  '먼저 구조자의 팔 위에 아이의 얼굴이 아래를 향하도록 올려 떠받칩니다. 이때 아이의 얼굴이 가슴보다 낮은 위치에 오도록 합니다.',
             ),
-            ChokingInstruction(number: 2, text: '빠르고 강하게 시행해야 효과적입니다.'),
+            ChokingInstruction(
+              number: 2,
+              text: '손바닥으로 아이의 등을 5번 정도 연속해서 두드립니다.',
+            ),
           ],
-          imageAsset:
-              'assets/images/heimlich_illustrations/step2.jpg', // Assumption
+          imageAsset: 'assets/images/heimlich_illustrations/step4.png',
+        ),
+        ChokingStep(
+          stepNumber: 2,
+          totalSteps: 3,
+          title: '가슴 밀어내기 5회',
+          instructions: [
+            ChokingInstruction(
+              number: 1,
+              text: '아이를 앞으로 돌려 양쪽 젖꼭지를 잇는 선의 바로 아래 가운데 지점을 두 손가락으로 5번 압박합니다.',
+            ),
+          ],
+          imageAsset: 'assets/images/heimlich_illustrations/step5.png',
         ),
         ChokingStep(
           stepNumber: 3,
-          totalSteps: 4,
-          title: '가슴 밀어내기 5회',
-          instructions: [
-            ChokingInstruction(number: 1, text: '아이를 뒤집어 머리가 아래로 향하게 합니다.'),
-            ChokingInstruction(
-              number: 2,
-              text: '양쪽 젖꼭지를 잇는 선의 바로 아래 가운데 지점을 두 손가락으로 5번 압박합니다.',
-            ),
-            ChokingInstruction(
-              number: 3,
-              text: '복부 밀어내기(하임리히)는 장기 손상 위험이 있어 시행하지 않습니다.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/heimlich_illustrations/step3.jpg', // Assumption
-        ),
-        ChokingStep(
-          stepNumber: 4,
-          totalSteps: 4,
+          totalSteps: 3,
           title: '반복 및 확인',
           instructions: [
             ChokingInstruction(
               number: 1,
-              text: '이물질이 나올 때까지 [등 두드리기 5회] - [가슴 밀어내기 5회]를 반복합니다.',
+              text: '이물질이 나올 때까지 반복하고 이물질이 확인되면 제거합니다.',
             ),
             ChokingInstruction(
               number: 2,
-              text: '의식을 잃으면 즉시 바닥에 눕혀 심폐소생술(CPR)을 시작하세요.',
-            ),
-            ChokingInstruction(
-              number: 3,
-              text: '이물질이 보이면 제거하되, 안 보이면 손을 넣지 마세요.',
+              text: '환자의 의식이 없어진 경우에는 환자를 눕힌 상태에서 심폐소생술을 시행해야 합니다.',
             ),
           ],
-          imageAsset: 'assets/images/heimlich_illustrations/step1.png',
+          imageAsset: 'assets/images/heimlich_illustrations/step4.png',
         ),
       ];
     } else {
