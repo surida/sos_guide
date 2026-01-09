@@ -30,6 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
+            tooltip: AppStrings.settings,
             onPressed: () => Navigator.pushNamed(context, '/settings'),
           ),
         ],
