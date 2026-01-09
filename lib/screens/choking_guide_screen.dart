@@ -69,6 +69,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ),
           ],
           imageAsset: 'assets/images/heimlich_illustrations/step4.png',
+          cprRoute: '/cpr_guide',
         ),
       ];
     } else {
@@ -139,6 +140,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ),
           ],
           imageAsset: 'assets/images/heimlich_illustrations/step3.jpg',
+          cprRoute: '/cpr_guide',
         ),
       ];
     }
@@ -388,41 +390,69 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
 
   Widget _buildInstructions() {
     return Column(
-      children: _currentStep.instructions.map((instruction) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: AppColors.airwayBlue,
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: Text(
-                    '${instruction.number}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
+      children: [
+        ..._currentStep.instructions.map((instruction) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: AppColors.airwayBlue,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: Text(
+                      '${instruction.number}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  instruction.text,
-                  style: const TextStyle(fontSize: 16, height: 1.5),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    instruction.text,
+                    style: const TextStyle(fontSize: 16, height: 1.5),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+        if (_currentStep.cprRoute != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.pushNamed(context, _currentStep.cprRoute!);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.alertRed, // CPR Color
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  elevation: 2,
+                ),
+                icon: const Icon(Icons.favorite, size: 24),
+                label: const Text(
+                  '심폐소생술(CPR) 바로가기',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
-            ],
+            ),
           ),
-        );
-      }).toList(),
+      ],
     );
   }
 
@@ -471,6 +501,7 @@ class ChokingStep {
   final String title;
   final List<ChokingInstruction> instructions;
   final String imageAsset;
+  final String? cprRoute;
 
   ChokingStep({
     required this.stepNumber,
@@ -478,6 +509,7 @@ class ChokingStep {
     required this.title,
     required this.instructions,
     required this.imageAsset,
+    this.cprRoute,
   });
 }
 
