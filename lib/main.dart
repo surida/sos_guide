@@ -10,6 +10,7 @@ import 'screens/choking_guide_screen.dart';
 import 'screens/choking_selection_screen.dart';
 import 'screens/bleeding_guide_screen.dart';
 import 'screens/bleeding_selection_screen.dart';
+import 'screens/seizure_guide_screen.dart';
 import 'screens/settings_screen.dart';
 import 'utils/constants.dart';
 import 'utils/theme.dart';
@@ -70,8 +71,13 @@ class SOSGuideApp extends StatelessWidget {
         return MaterialPageRoute(
           builder: (_) => BleedingGuideScreen(initialMode: mode),
         );
+      case '/setting':
+      // Legacy or typo fix if needed, but 'settings' is better.
+      // Keeping consistent with existing
       case '/settings':
         return MaterialPageRoute(builder: (_) => const SettingsScreen());
+      case '/seizure_guide':
+        return MaterialPageRoute(builder: (_) => const SeizureGuideScreen());
       default:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
     }

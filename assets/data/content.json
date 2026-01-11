@@ -166,6 +166,22 @@
               "timer_seconds": 0
             }
           ]
+        },
+        {
+          "id": "s_seizure",
+          "title": "발작 / 뇌전증",
+          "subtitle": "갑자기 몸을 떨거나 경련해요",
+          "color": "#673AB7",
+          "steps": [
+            {
+              "order": 1,
+              "title": "주변 안전 확보",
+              "text": "위험한 물건을 치우고 머리를 보호하세요.",
+              "image": "assets/images/seizure_illustrations/step1_safety.png",
+              "voice": "",
+              "timer_seconds": 0
+            }
+          ]
         }
       ]
     },
