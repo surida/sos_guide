@@ -57,273 +57,180 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
   }
 
   List<BleedingStep> get _generalSteps => [
-        BleedingStep(
-          stepNumber: 1,
-          totalSteps: 4,
-          title: '안전 확인 및 보호',
-          instructions: [
-            BleedingInstruction(number: 1, text: '주변 상황의 안전을 먼저 확인합니다.'),
-            BleedingInstruction(
-              number: 2,
-              text: '가능하면 일회용 장갑을 착용하여 감염을 예방합니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '장갑이 없다면 비닐봉지나 깨끗한 천으로 손을 감쌉니다.',
-            ),
-          ],
-          imageAsset: 'assets/images/bleeding_illustrations/step1_safety.png',
+    BleedingStep(
+      stepNumber: 1,
+      totalSteps: 4,
+      title: '안전 확인 및 보호',
+      instructions: [
+        BleedingInstruction(number: 1, text: '주변 상황의 안전을 먼저 확인합니다.'),
+        BleedingInstruction(number: 2, text: '가능하면 일회용 장갑을 착용하여 감염을 예방합니다.'),
+        BleedingInstruction(number: 3, text: '장갑이 없다면 비닐봉지나 깨끗한 천으로 손을 감쌉니다.'),
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/step1_safety.png',
+    ),
+    BleedingStep(
+      stepNumber: 2,
+      totalSteps: 4,
+      title: '상처 부위 확인',
+      instructions: [
+        BleedingInstruction(number: 1, text: '출혈 부위를 확인하고 상처의 크기와 깊이를 파악합니다.'),
+        BleedingInstruction(
+          number: 2,
+          text: '상처에 이물질(유리, 금속 등)이 박혀 있는지 확인합니다.',
         ),
-        BleedingStep(
-          stepNumber: 2,
-          totalSteps: 4,
-          title: '상처 부위 확인',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '출혈 부위를 확인하고 상처의 크기와 깊이를 파악합니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '상처에 이물질(유리, 금속 등)이 박혀 있는지 확인합니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '이물질이 박혀 있다면 제거하지 말고 그 주변을 압박합니다.',
-            ),
-          ],
-          imageAsset: 'assets/images/bleeding_illustrations/step2_check.png',
+        BleedingInstruction(
+          number: 3,
+          text: '이물질이 박혀 있다면 제거하지 말고 그 주변을 압박합니다.',
         ),
-        BleedingStep(
-          stepNumber: 3,
-          totalSteps: 4,
-          title: '직접 압박 지혈',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '깨끗한 거즈나 천을 상처 부위에 대고 강하게 누릅니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '최소 10분 이상 지속적으로 압박을 유지합니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '피가 스며들어도 거즈를 떼지 말고 위에 덧대어 계속 압박합니다.',
-            ),
-          ],
-          imageAsset: 'assets/images/bleeding_illustrations/step3_pressure.png',
-          hasTimer: true,
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/step2_check.png',
+    ),
+    BleedingStep(
+      stepNumber: 3,
+      totalSteps: 4,
+      title: '직접 압박 지혈',
+      instructions: [
+        BleedingInstruction(number: 1, text: '깨끗한 거즈나 천을 상처 부위에 대고 강하게 누릅니다.'),
+        BleedingInstruction(number: 2, text: '최소 10분 이상 지속적으로 압박을 유지합니다.'),
+        BleedingInstruction(
+          number: 3,
+          text: '피가 스며들어도 거즈를 떼지 말고 위에 덧대어 계속 압박합니다.',
         ),
-        BleedingStep(
-          stepNumber: 4,
-          totalSteps: 4,
-          title: '상처 고정 및 관찰',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '출혈이 멈추면 압박 붕대로 상처를 고정합니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '가능하면 상처 부위를 심장보다 높게 올려줍니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '출혈이 계속되거나 상처가 깊다면 119에 신고하거나 병원을 방문하세요.',
-            ),
-          ],
-          imageAsset: 'assets/images/bleeding_illustrations/step4_bandage.png',
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/step3_pressure.png',
+      hasTimer: true,
+    ),
+    BleedingStep(
+      stepNumber: 4,
+      totalSteps: 4,
+      title: '상처 고정 및 관찰',
+      instructions: [
+        BleedingInstruction(number: 1, text: '출혈이 멈추면 압박 붕대로 상처를 고정합니다.'),
+        BleedingInstruction(number: 2, text: '가능하면 상처 부위를 심장보다 높게 올려줍니다.'),
+        BleedingInstruction(
+          number: 3,
+          text: '출혈이 계속되거나 상처가 깊다면 119에 신고하거나 병원을 방문하세요.',
         ),
-      ];
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/step4_bandage.png',
+    ),
+  ];
 
   List<BleedingStep> get _severeSteps => [
-        BleedingStep(
-          stepNumber: 1,
-          totalSteps: 5,
-          title: '119 신고 요청',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '즉시 119에 신고를 요청하거나 직접 신고합니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '환자를 안전한 장소로 이동시킵니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '가능하면 보호 장갑을 착용합니다.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/severe_step1_call.png',
+    BleedingStep(
+      stepNumber: 1,
+      totalSteps: 5,
+      title: '119 신고 요청',
+      instructions: [
+        BleedingInstruction(number: 1, text: '즉시 119에 신고를 요청하거나 직접 신고합니다.'),
+        BleedingInstruction(number: 2, text: '환자를 안전한 장소로 이동시킵니다.'),
+        BleedingInstruction(number: 3, text: '가능하면 보호 장갑을 착용합니다.'),
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/severe_step1_call.png',
+    ),
+    BleedingStep(
+      stepNumber: 2,
+      totalSteps: 5,
+      title: '출혈 부위 신속 확인',
+      instructions: [
+        BleedingInstruction(number: 1, text: '동맥 출혈 특징: 선홍색 피가 맥박에 맞춰 뿜어져 나옴'),
+        BleedingInstruction(number: 2, text: '출혈 부위를 신속하게 파악합니다.'),
+        BleedingInstruction(number: 3, text: '큰 이물질이 박혀 있다면 제거하지 마세요.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/severe_step2_identify.png',
+    ),
+    BleedingStep(
+      stepNumber: 3,
+      totalSteps: 5,
+      title: '강력한 직접 압박',
+      instructions: [
+        BleedingInstruction(number: 1, text: '가장 깨끗한 천이나 거즈로 상처를 강하게 압박합니다.'),
+        BleedingInstruction(number: 2, text: '체중을 실어 양손으로 세게 누릅니다.'),
+        BleedingInstruction(number: 3, text: '최소 10분 이상 절대 압박을 풀지 마세요.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/severe_step3_pressure.png',
+      hasTimer: true,
+    ),
+    BleedingStep(
+      stepNumber: 4,
+      totalSteps: 5,
+      title: '지혈대 사용',
+      instructions: [
+        BleedingInstruction(number: 1, text: '직접 압박으로 지혈이 안 되면 지혈대를 고려합니다.'),
+        BleedingInstruction(
+          number: 2,
+          text: '상처 부위보다 심장에 가까운 쪽(5~7cm 위)에 지혈대를 감습니다.',
         ),
-        BleedingStep(
-          stepNumber: 2,
-          totalSteps: 5,
-          title: '출혈 부위 신속 확인',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '동맥 출혈 특징: 선홍색 피가 맥박에 맞춰 뿜어져 나옴',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '출혈 부위를 신속하게 파악합니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '큰 이물질이 박혀 있다면 제거하지 마세요.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/severe_step2_identify.png',
+        BleedingInstruction(number: 3, text: '피가 멈출 때까지 조입니다.'),
+        BleedingInstruction(number: 4, text: '중요: 지혈대 적용 시간을 반드시 기록하세요.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/severe_step4_tourniquet.png',
+      warningText: '지혈대는 최후의 수단입니다. 잘못 사용하면 조직 손상을 유발할 수 있습니다.',
+    ),
+    BleedingStep(
+      stepNumber: 5,
+      totalSteps: 5,
+      title: '쇼크 예방',
+      instructions: [
+        BleedingInstruction(number: 1, text: '환자를 눕히고 다리를 15~30cm 높여줍니다.'),
+        BleedingInstruction(number: 2, text: '담요 등으로 체온을 유지시켜 줍니다.'),
+        BleedingInstruction(
+          number: 3,
+          text: '의식이 없어지면 심폐소생술을 준비하세요.',
+          actionRoute: '/cpr_guide',
+          actionLabel: 'CPR 이동',
         ),
-        BleedingStep(
-          stepNumber: 3,
-          totalSteps: 5,
-          title: '강력한 직접 압박',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '가장 깨끗한 천이나 거즈로 상처를 강하게 압박합니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '체중을 실어 양손으로 세게 누릅니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '최소 10분 이상 절대 압박을 풀지 마세요.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/severe_step3_pressure.png',
-          hasTimer: true,
-        ),
-        BleedingStep(
-          stepNumber: 4,
-          totalSteps: 5,
-          title: '지혈대 사용',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '직접 압박으로 지혈이 안 되면 지혈대를 고려합니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '상처 부위보다 심장에 가까운 쪽(5~7cm 위)에 지혈대를 감습니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '피가 멈출 때까지 조입니다.',
-            ),
-            BleedingInstruction(
-              number: 4,
-              text: '중요: 지혈대 적용 시간을 반드시 기록하세요.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/severe_step4_tourniquet.png',
-          warningText: '지혈대는 최후의 수단입니다. 잘못 사용하면 조직 손상을 유발할 수 있습니다.',
-        ),
-        BleedingStep(
-          stepNumber: 5,
-          totalSteps: 5,
-          title: '쇼크 예방',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '환자를 눕히고 다리를 15~30cm 높여줍니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '담요 등으로 체온을 유지시켜 줍니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '의식이 없어지면 심폐소생술을 준비하세요.',
-              actionRoute: '/cpr_guide',
-              actionLabel: 'CPR 이동',
-            ),
-            BleedingInstruction(
-              number: 4,
-              text: '구급대가 도착할 때까지 환자 상태를 계속 관찰합니다.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/severe_step5_shock.png',
-        ),
-      ];
+        BleedingInstruction(number: 4, text: '구급대가 도착할 때까지 환자 상태를 계속 관찰합니다.'),
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/severe_step5_shock.png',
+    ),
+  ];
 
   List<BleedingStep> get _nosebleedSteps => [
-        BleedingStep(
-          stepNumber: 1,
-          totalSteps: 3,
-          title: '올바른 자세',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '고개를 약간 앞으로 숙입니다. (뒤로 젖히면 안 됨!)',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '입으로 숨을 쉬게 합니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '피를 삼키지 않도록 뱉어내게 합니다.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/nose_step1_position.png',
-          warningText: '고개를 뒤로 젖히면 피가 목으로 넘어가 구역질이나 구토를 유발할 수 있습니다.',
+    BleedingStep(
+      stepNumber: 1,
+      totalSteps: 3,
+      title: '올바른 자세',
+      instructions: [
+        BleedingInstruction(number: 1, text: '고개를 약간 앞으로 숙입니다. (뒤로 젖히면 안 됨!)'),
+        BleedingInstruction(number: 2, text: '입으로 숨을 쉬게 합니다.'),
+        BleedingInstruction(number: 3, text: '피를 삼키지 않도록 뱉어내게 합니다.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/nose_step1_position.png',
+      warningText: '고개를 뒤로 젖히면 피가 목으로 넘어가 구역질이나 구토를 유발할 수 있습니다.',
+    ),
+    BleedingStep(
+      stepNumber: 2,
+      totalSteps: 3,
+      title: '코 압박 지혈',
+      instructions: [
+        BleedingInstruction(number: 1, text: '엄지와 검지로 코의 부드러운 부분(콧볼)을 잡습니다.'),
+        BleedingInstruction(number: 2, text: '최소 10~15분간 지속적으로 압박합니다.'),
+        BleedingInstruction(number: 3, text: '중간에 확인하려고 손을 떼지 마세요.'),
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/nose_step2_pinch.png',
+      hasTimer: true,
+    ),
+    BleedingStep(
+      stepNumber: 3,
+      totalSteps: 3,
+      title: '후속 조치 및 주의사항',
+      instructions: [
+        BleedingInstruction(number: 1, text: '출혈이 멈추면 코를 풀거나 만지지 않습니다.'),
+        BleedingInstruction(number: 2, text: '냉찜질을 코 위(콧등)에 해주면 도움이 됩니다.'),
+        BleedingInstruction(
+          number: 3,
+          text: '20분 이상 출혈이 계속되거나 머리 부상 후 코피가 나면 병원을 방문하세요.',
         ),
-        BleedingStep(
-          stepNumber: 2,
-          totalSteps: 3,
-          title: '코 압박 지혈',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '엄지와 검지로 코의 부드러운 부분(콧볼)을 잡습니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '최소 10~15분간 지속적으로 압박합니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '중간에 확인하려고 손을 떼지 마세요.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/nose_step2_pinch.png',
-          hasTimer: true,
-        ),
-        BleedingStep(
-          stepNumber: 3,
-          totalSteps: 3,
-          title: '후속 조치 및 주의사항',
-          instructions: [
-            BleedingInstruction(
-              number: 1,
-              text: '출혈이 멈추면 코를 풀거나 만지지 않습니다.',
-            ),
-            BleedingInstruction(
-              number: 2,
-              text: '냉찜질을 코 위(콧등)에 해주면 도움이 됩니다.',
-            ),
-            BleedingInstruction(
-              number: 3,
-              text: '20분 이상 출혈이 계속되거나 머리 부상 후 코피가 나면 병원을 방문하세요.',
-            ),
-          ],
-          imageAsset:
-              'assets/images/bleeding_illustrations/nose_step3_aftercare.png',
-        ),
-      ];
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/nose_step3_aftercare.png',
+    ),
+  ];
 
   BleedingStep get _currentStep => _steps[_currentStepIndex];
   bool get _isLastStep => _currentStepIndex == _steps.length - 1;
@@ -425,10 +332,7 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                       const SizedBox(height: 8),
                       _buildTitle(),
                       const SizedBox(height: 24),
-                      if (_currentStep.hasTimer)
-                        _buildTimer()
-                      else
-                        _buildImage(),
+                      _buildImage(),
                       if (_currentStep.warningText != null) ...[
                         const SizedBox(height: 16),
                         _buildWarning(),
@@ -612,10 +516,7 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                       ),
                       Text(
                         _isTimerRunning ? '탭하여 일시정지' : '탭하여 시작',
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: Colors.grey[600], fontSize: 12),
                       ),
                     ],
                   ),
@@ -724,8 +625,9 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                                 borderRadius: BorderRadius.circular(12),
                                 boxShadow: [
                                   BoxShadow(
-                                    color:
-                                        AppColors.alertRed.withValues(alpha: 0.3),
+                                    color: AppColors.alertRed.withValues(
+                                      alpha: 0.3,
+                                    ),
                                     blurRadius: 4,
                                     offset: const Offset(0, 2),
                                   ),
