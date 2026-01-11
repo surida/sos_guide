@@ -161,6 +161,8 @@ class _HomeScreenState extends State<HomeScreen> {
       Navigator.pushNamed(context, '/cpr_guide');
     } else if (situation.id == 's_choking') {
       Navigator.pushNamed(context, '/choking_selection');
+    } else if (situation.id == 's_bleeding') {
+      Navigator.pushNamed(context, '/bleeding_selection');
     } else {
       Navigator.pushNamed(context, '/guide', arguments: situation);
     }

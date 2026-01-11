@@ -14,6 +14,7 @@ abstract final class AppColors {
   // Situational Colors
   static const Color vitalRed = Color(0xFFFF3B30);
   static const Color airwayBlue = Color(0xFF007AFF);
+  static const Color bleedingRed = Color(0xFFDC2626); // 지혈 가이드용
   static const Color alertCrimson = Color(0xFFD70015);
   static const Color cautionOrange = Color(0xFFFF9500);
   static const Color flameOrange = Color(0xFFFF453A);

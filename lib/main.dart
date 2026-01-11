@@ -8,6 +8,8 @@ import 'screens/guide_screen.dart';
 import 'screens/cpr_guide_screen.dart';
 import 'screens/choking_guide_screen.dart';
 import 'screens/choking_selection_screen.dart';
+import 'screens/bleeding_guide_screen.dart';
+import 'screens/bleeding_selection_screen.dart';
 import 'screens/settings_screen.dart';
 import 'utils/constants.dart';
 import 'utils/theme.dart';
@@ -57,6 +59,16 @@ class SOSGuideApp extends StatelessWidget {
       case '/choking_selection':
         return MaterialPageRoute(
           builder: (_) => const ChokingSelectionScreen(),
+        );
+      case '/bleeding_selection':
+        return MaterialPageRoute(
+          builder: (_) => const BleedingSelectionScreen(),
+        );
+      case '/bleeding_guide':
+        final args = settings.arguments as Map<String, dynamic>?;
+        final mode = args?['mode'] as BleedingMode? ?? BleedingMode.general;
+        return MaterialPageRoute(
+          builder: (_) => BleedingGuideScreen(initialMode: mode),
         );
       case '/settings':
         return MaterialPageRoute(builder: (_) => const SettingsScreen());
