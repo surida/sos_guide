@@ -47,4 +47,5 @@ abstract final class AppStrings {
   static const String settings = '설정';
   static const String emergencyContact = '비상 연락처';
   static const String save = '저장';
+  static const String longPressToCallCustom = '길게 누르면 비상 연락처로 연결됩니다.';
 }
