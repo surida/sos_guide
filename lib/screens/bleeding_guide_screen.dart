@@ -501,15 +501,18 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: Container(
-        height: 240,
         width: double.infinity,
+        constraints: const BoxConstraints(
+          minHeight: 120,
+          maxHeight: 220,
+        ),
         decoration: BoxDecoration(color: Colors.grey[50]),
         child: Image.asset(
           _currentStep.imageAsset,
-          fit: BoxFit.contain,
+          fit: BoxFit.fitWidth,
           errorBuilder: (context, error, stackTrace) {
             return Container(
-              height: 200,
+              height: 160,
               color: Colors.grey[200],
               child: const Center(
                 child: Icon(
