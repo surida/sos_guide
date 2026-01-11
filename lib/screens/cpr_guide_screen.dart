@@ -133,7 +133,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
 
   @override
   void dispose() {
-    _stopMetronome();
+    _metronomeTimer?.cancel();
     super.dispose();
   }
 
