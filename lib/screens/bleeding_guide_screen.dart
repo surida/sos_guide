@@ -8,6 +8,7 @@ enum BleedingMode {
   general, // 일반 외상 출혈 (4단계)
   severe, // 대량/동맥 출혈 (5단계)
   nosebleed, // 코피 (3단계)
+  amputation, // 신체 절단 (3단계)
 }
 
 /// Bleeding Guide Screen - Step-by-Step Layout
@@ -53,6 +54,8 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
         return _severeSteps;
       case BleedingMode.nosebleed:
         return _nosebleedSteps;
+      case BleedingMode.amputation:
+        return _amputationSteps;
     }
   }
 
@@ -229,6 +232,55 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
       ],
       imageAsset:
           'assets/images/bleeding_illustrations/nose_step3_aftercare.png',
+    ),
+  ];
+
+  List<BleedingStep> get _amputationSteps => [
+    BleedingStep(
+      stepNumber: 1,
+      totalSteps: 3,
+      title: '절단면 지혈',
+      instructions: [
+        BleedingInstruction(number: 1, text: '절단면에 멸균 거즈를 대고 압박지혈을 시행합니다.'),
+        BleedingInstruction(number: 2, text: '출혈이 심하면 지혈대를 사용할 수 있습니다.'),
+        BleedingInstruction(number: 3, text: '환자를 편안하게 눕히고 119에 신고합니다.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/amputation_step1_pressure.png',
+    ),
+    BleedingStep(
+      stepNumber: 2,
+      totalSteps: 3,
+      title: '절단 부위 보관',
+      instructions: [
+        BleedingInstruction(
+          number: 1,
+          text: '절단된 부위는 멸균거즈로 싸서 비닐 주머니에 넣고 밀봉합니다.',
+        ),
+        BleedingInstruction(
+          number: 2,
+          text: '그 비닐 주머니를 얼음과 물이 담긴 다른 비닐 주머니에 넣어 냉각시킵니다.',
+        ),
+        BleedingInstruction(
+          number: 3,
+          text: '냉각 온도는 0~4℃를 유지합니다. (절단 부위 직접 냉각 금지)',
+        ),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/amputation_step2_cooling.png',
+      warningText: '절단 부위가 물이나 얼음에 직접 닿으면 조직이 손상되어 접합이 불가능할 수 있습니다.',
+    ),
+    BleedingStep(
+      stepNumber: 3,
+      totalSteps: 3,
+      title: '주의사항 및 이송',
+      instructions: [
+        BleedingInstruction(number: 1, text: '절단면을 씻거나 소독약, 연고 등을 절대 바르지 마세요.'),
+        BleedingInstruction(number: 2, text: '절단된 부위와 환자를 함께 신속하게 병원으로 이송합니다.'),
+        BleedingInstruction(number: 3, text: '6~7시간 이내 수술 가능한 전문 병원으로 가야 합니다.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/amputation_step3_transport.png',
     ),
   ];
 

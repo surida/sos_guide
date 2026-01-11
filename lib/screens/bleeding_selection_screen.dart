@@ -16,6 +16,33 @@ class BleedingSelectionScreen extends StatelessWidget {
         foregroundColor: Colors.black,
         elevation: 0,
         centerTitle: true,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: ElevatedButton.icon(
+              onPressed: () => _call119(context),
+              icon: const Icon(Icons.phone_in_talk, size: 18),
+              label: const Text(
+                '119',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.alertRed,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+                minimumSize: const Size(0, 0),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                elevation: 2,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Padding(
@@ -66,21 +93,20 @@ class BleedingSelectionScreen extends StatelessWidget {
                       mode: BleedingMode.nosebleed,
                       color: AppColors.cautionOrange,
                     ),
+                    const SizedBox(height: 16),
+                    _buildSelectionCard(
+                      context,
+                      title: '신체 절단 사고',
+                      subtitle: '신체 일부가 절단된 경우',
+                      icon: Icons.content_cut,
+                      mode: BleedingMode.amputation,
+                      color: const Color(0xFF8B0000), // Dark Red
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(height: 80), // Space for FAB
             ],
           ),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _call119(context),
-        backgroundColor: AppColors.alertRed,
-        icon: const Icon(Icons.phone_in_talk),
-        label: const Text(
-          '119',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
       ),
     );
