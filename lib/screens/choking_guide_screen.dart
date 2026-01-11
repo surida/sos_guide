@@ -143,6 +143,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
   }
 
   ChokingStep get _currentStep => _steps[_currentStepIndex];
+  bool get _isFirstStep => _currentStepIndex == 0;
   bool get _isLastStep => _currentStepIndex == _steps.length - 1;
 
   void _call119() async {
@@ -191,7 +192,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
           ],
         ),
       ),
-      floatingActionButton: _buildNextButton(),
+      floatingActionButton: _buildNavigationButtons(),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
@@ -417,42 +418,81 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
     );
   }
 
-  Widget _buildNextButton() {
+  Widget _buildNavigationButtons() {
     return Container(
       width: MediaQuery.of(context).size.width - 48,
-      height: 56,
       margin: const EdgeInsets.only(bottom: 16),
-      child: ElevatedButton(
-        onPressed: () {
-          if (_isLastStep) {
-            Navigator.pop(context);
-          } else {
-            setState(() => _currentStepIndex++);
-          }
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.airwayBlue,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 4,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              _isLastStep ? '완료' : '다음 단계',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      child: Row(
+        children: [
+          // 이전 버튼 (첫 스텝이 아닐 때만 표시) - 1/4 비율
+          if (!_isFirstStep) ...[
+            Expanded(
+              flex: 1,
+              child: SizedBox(
+                height: 56,
+                child: OutlinedButton(
+                  onPressed: _goToPreviousStep,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.airwayBlue,
+                    side: const BorderSide(color: AppColors.airwayBlue, width: 2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Icon(Icons.arrow_back, size: 24),
+                ),
+              ),
             ),
-            if (!_isLastStep) ...[
-              const SizedBox(width: 8),
-              const Icon(Icons.arrow_forward, size: 24),
-            ],
+            const SizedBox(width: 12),
           ],
-        ),
+          // 다음 버튼 - 3/4 비율 (첫 스텝에서는 전체 너비)
+          Expanded(
+            flex: _isFirstStep ? 1 : 3,
+            child: SizedBox(
+              height: 56,
+              child: ElevatedButton(
+                onPressed: _goToNextStep,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.airwayBlue,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  elevation: 4,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      _isLastStep ? '완료' : '다음 단계',
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                    if (!_isLastStep) ...[
+                      const SizedBox(width: 8),
+                      const Icon(Icons.arrow_forward, size: 24),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
+  }
+
+  void _goToNextStep() {
+    if (_isLastStep) {
+      Navigator.pop(context);
+    } else {
+      setState(() => _currentStepIndex++);
+    }
+  }
+
+  void _goToPreviousStep() {
+    if (!_isFirstStep) {
+      setState(() => _currentStepIndex--);
+    }
   }
 }
 
