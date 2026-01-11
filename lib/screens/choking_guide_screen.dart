@@ -364,9 +364,18 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
                           alignment: PlaceholderAlignment.middle,
                           child: GestureDetector(
                             onTap: () {
+                              // 영아 모드에서 CPR 가이드로 이동 시 소아/익수 모드로 시작
+                              debugPrint('🔍 Choking - isInfantMode: ${widget.isInfantMode}');
+                              debugPrint('🔍 Choking - actionRoute: ${instruction.actionRoute}');
+                              final arguments = (widget.isInfantMode &&
+                                      instruction.actionRoute == '/cpr_guide')
+                                  ? {'startInPediatricMode': true}
+                                  : null;
+                              debugPrint('🔍 Choking - arguments to pass: $arguments');
                               Navigator.pushNamed(
                                 context,
                                 instruction.actionRoute!,
+                                arguments: arguments,
                               );
                             },
                             child: Container(

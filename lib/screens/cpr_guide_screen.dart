@@ -17,6 +17,7 @@ class CprGuideScreen extends StatefulWidget {
 class _CprGuideScreenState extends State<CprGuideScreen> {
   int _currentStepIndex = 0;
   bool _isHandsOnlyMode = true; // Default to Hands-Only (Adult) mode
+  bool _didCheckArguments = false;
 
   // BPM Metronome state (for Step 4 - Chest Compression)
   Timer? _metronomeTimer;
@@ -131,6 +132,26 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
   CprStep get _currentStep => _steps[_currentStepIndex];
   bool get _isFirstStep => _currentStepIndex == 0;
   bool get _isLastStep => _currentStepIndex == _steps.length - 1;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didCheckArguments) {
+      _didCheckArguments = true;
+      final args = ModalRoute.of(context)?.settings.arguments;
+      debugPrint('🔍 CPR Guide - args received: $args');
+      debugPrint('🔍 CPR Guide - args type: ${args.runtimeType}');
+      if (args is Map<String, dynamic>) {
+        debugPrint('🔍 CPR Guide - startInPediatricMode: ${args['startInPediatricMode']}');
+        // startInPediatricMode: true면 소아/익수 모드로 시작
+        if (args['startInPediatricMode'] == true) {
+          debugPrint('✅ CPR Guide - Setting to Pediatric Mode!');
+          _isHandsOnlyMode = false;
+        }
+      }
+      debugPrint('🔍 CPR Guide - Final _isHandsOnlyMode: $_isHandsOnlyMode');
+    }
+  }
 
   @override
   void dispose() {

@@ -49,7 +49,10 @@ class SOSGuideApp extends StatelessWidget {
           builder: (_) => GuideScreen(situation: situation),
         );
       case '/cpr_guide':
-        return MaterialPageRoute(builder: (_) => const CprGuideScreen());
+        return MaterialPageRoute(
+          builder: (_) => const CprGuideScreen(),
+          settings: settings, // arguments 전달을 위해 settings 추가
+        );
       case '/choking_guide':
         final args =
             settings.arguments as Map<String, dynamic>? ?? {'isInfant': false};
