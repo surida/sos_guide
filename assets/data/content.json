@@ -136,38 +136,6 @@
           ]
         },
         {
-          "id": "s_burn",
-          "title": "화상",
-          "subtitle": "뜨거운 것에 데었어요",
-          "color": "#FF9500",
-          "steps": [
-            {
-              "order": 1,
-              "title": "냉각 (Cooling)",
-              "text": "즉시 흐르는 찬물에 10분 이상 식히세요.",
-              "image": "assets/images/burn_step1.png",
-              "voice": "",
-              "timer_seconds": 600
-            },
-            {
-              "order": 2,
-              "title": "보호",
-              "text": "물집은 터뜨리지 마세요. 깨끗한 천으로 덮으세요.",
-              "image": "assets/images/burn_step2.png",
-              "voice": "",
-              "timer_seconds": 0
-            },
-            {
-              "order": 3,
-              "title": "119 신고",
-              "text": "화상이 심하면 119에 신고하세요.",
-              "image": "assets/images/burn_step3.png",
-              "voice": "",
-              "timer_seconds": 0
-            }
-          ]
-        },
-        {
           "id": "s_seizure",
           "title": "발작 / 뇌전증",
           "subtitle": "갑자기 몸을 떨거나 경련해요",
@@ -178,45 +146,6 @@
               "title": "주변 안전 확보",
               "text": "위험한 물건을 치우고 머리를 보호하세요.",
               "image": "assets/images/seizure_illustrations/step1_safety.png",
-              "voice": "",
-              "timer_seconds": 0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "c_disaster",
-      "title": "재난 대응",
-      "icon": "assets/images/icon_disaster.png",
-      "situations": [
-        {
-          "id": "s_fire",
-          "title": "화재",
-          "subtitle": "불이 났어요",
-          "color": "#FF453A",
-          "steps": [
-            {
-              "order": 1,
-              "title": "신고 및 알림",
-              "text": "불을 발견하면 \"불이야!\" 외치고 119에 신고하세요.",
-              "image": "assets/images/fire_step1.png",
-              "voice": "",
-              "timer_seconds": 0
-            },
-            {
-              "order": 2,
-              "title": "연기 대피",
-              "text": "자세를 낮추고 젖은 수건으로 코와 입을 막으세요.",
-              "image": "assets/images/fire_step2.png",
-              "voice": "",
-              "timer_seconds": 0
-            },
-            {
-              "order": 3,
-              "title": "비상구 이용",
-              "text": "비상구를 통해 밖으로 대피하세요. 절대 엘리베이터 사용 금지!",
-              "image": "assets/images/fire_step3.png",
               "voice": "",
               "timer_seconds": 0
             }

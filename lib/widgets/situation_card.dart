@@ -74,10 +74,6 @@ class SituationCard extends StatelessWidget {
         return Icons.water_drop;
       case 's_choking':
         return Icons.air;
-      case 's_burn':
-        return Icons.local_fire_department;
-      case 's_fire':
-        return Icons.whatshot;
       case 's_seizure':
         return Icons.psychology;
       default:
