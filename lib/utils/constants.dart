@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
@@ -39,7 +40,9 @@ abstract final class AppSizes {
 
 abstract final class AppStrings {
   static const String appName = 'SOS Guide';
-  static const String emergencyNumber = '119';
+  static const String emergencyNumber = '119'; // 표시용
+  // 개발(debug): 118, 배포(release): 119
+  static String get defaultEmergencyNumber => kDebugMode ? '118' : '119';
   static const String offlineModeActive = 'Offline Mode Active';
   static const String whatIsEmergency = '어떤 상황인가요?';
   static const String nextStep = '다음 단계';

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../utils/constants.dart';
 
 class SettingsProvider extends ChangeNotifier {
   static const String _keyEmergencyContact = 'user_emergency_contact';
@@ -16,6 +17,11 @@ class SettingsProvider extends ChangeNotifier {
   String? get lastViewedSituationId => _lastViewedSituationId;
   bool get isLoading => _isLoading;
   bool get hasEmergencyContact => _emergencyContact.isNotEmpty;
+
+  /// 실제 호출에 사용할 비상 연락처 (사용자 설정 또는 기본값)
+  String get effectiveEmergencyNumber => _emergencyContact.isNotEmpty
+      ? _emergencyContact
+      : AppStrings.defaultEmergencyNumber;
 
   Future<void> loadSettings() async {
     _isLoading = true;

@@ -70,6 +70,11 @@ class EmergencyCallButton extends StatelessWidget {
   }
 
   void _showCallDialog(BuildContext context) {
+    // customContact가 있으면 사용, 없으면 기본 비상 번호 사용
+    final effectiveNumber = (customContact != null && customContact!.isNotEmpty)
+        ? customContact!
+        : AppStrings.defaultEmergencyNumber;
+
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -83,7 +88,7 @@ class EmergencyCallButton extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(dialogContext);
-              _callNumber(context, AppStrings.emergencyNumber);
+              _callNumber(context, effectiveNumber);
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.alertRed,
