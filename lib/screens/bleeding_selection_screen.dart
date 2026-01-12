@@ -117,16 +117,13 @@ class BleedingSelectionScreen extends StatelessWidget {
       elevation: 2,
       child: InkWell(
         onTap: () {
-          // 대량/동맥 출혈인 경우 절단 동반 여부 확인
-          if (mode == BleedingMode.severe) {
-            Navigator.pushNamed(context, '/amputation_check');
-          } else {
-            Navigator.pushNamed(
-              context,
-              '/bleeding_guide',
-              arguments: {'mode': mode},
-            );
-          }
+          // 모든 모드에서 바로 가이드로 이동
+          // 대량출혈의 경우 가이드 내 플로팅 버튼으로 절단 동반 모드 전환 가능
+          Navigator.pushNamed(
+            context,
+            '/bleeding_guide',
+            arguments: {'mode': mode},
+          );
         },
         borderRadius: BorderRadius.circular(24),
         child: Container(

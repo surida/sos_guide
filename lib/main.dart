@@ -11,7 +11,6 @@ import 'screens/choking_selection_screen.dart';
 import 'screens/bleeding_guide_screen.dart';
 import 'screens/bleeding_selection_screen.dart';
 import 'screens/seizure_guide_screen.dart';
-import 'screens/amputation_check_screen.dart';
 import 'screens/settings_screen.dart';
 import 'utils/constants.dart';
 import 'utils/theme.dart';
@@ -82,8 +81,6 @@ class SOSGuideApp extends StatelessWidget {
         return MaterialPageRoute(builder: (_) => const SettingsScreen());
       case '/seizure_guide':
         return MaterialPageRoute(builder: (_) => const SeizureGuideScreen());
-      case '/amputation_check':
-        return MaterialPageRoute(builder: (_) => const AmputationCheckScreen());
       default:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
     }

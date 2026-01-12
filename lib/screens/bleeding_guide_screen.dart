@@ -46,6 +46,23 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
     super.dispose();
   }
 
+  // 대량출혈 모드일 때만 절단 동반 토글 버튼 표시
+  bool get _showAmputationToggle =>
+      _currentMode == BleedingMode.severe ||
+      _currentMode == BleedingMode.severeWithAmputation;
+
+  void _toggleAmputationMode() {
+    setState(() {
+      if (_currentMode == BleedingMode.severe) {
+        _currentMode = BleedingMode.severeWithAmputation;
+      } else {
+        _currentMode = BleedingMode.severe;
+      }
+      _currentStepIndex = 0;
+      _resetTimer();
+    });
+  }
+
   List<BleedingStep> get _steps {
     switch (_currentMode) {
       case BleedingMode.general:
@@ -216,7 +233,6 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
         BleedingInstruction(number: 3, text: '중간에 확인하려고 손을 떼지 마세요.'),
       ],
       imageAsset: 'assets/images/bleeding_illustrations/nose_step2_pinch.png',
-      hasTimer: true,
     ),
     BleedingStep(
       stepNumber: 3,
@@ -435,32 +451,43 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
             _buildHeader(),
             _buildDotProgress(),
             Expanded(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 16),
-                      _buildStepLabel(),
-                      const SizedBox(height: 8),
-                      _buildTitle(),
-                      const SizedBox(height: 24),
-                      _buildImage(),
-                      if (_currentStep.warningText != null) ...[
-                        const SizedBox(height: 16),
-                        _buildWarning(),
-                      ],
-                      const SizedBox(height: 24),
-                      _buildInstructions(),
-                      if (_currentStep.hasTimer) ...[
-                        const SizedBox(height: 32),
-                        _buildTimer(),
-                      ],
-                      const SizedBox(height: 100),
-                    ],
+              child: Stack(
+                children: [
+                  SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 16),
+                          _buildStepLabel(),
+                          const SizedBox(height: 8),
+                          _buildTitle(),
+                          const SizedBox(height: 24),
+                          _buildImage(),
+                          if (_currentStep.warningText != null) ...[
+                            const SizedBox(height: 16),
+                            _buildWarning(),
+                          ],
+                          const SizedBox(height: 24),
+                          _buildInstructions(),
+                          if (_currentStep.hasTimer) ...[
+                            const SizedBox(height: 32),
+                            _buildTimer(),
+                          ],
+                          const SizedBox(height: 100),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  // 플로팅 모드 전환 버튼 (우측 상단)
+                  if (_showAmputationToggle)
+                    Positioned(
+                      top: 0,
+                      right: 24,
+                      child: _buildFloatingModeSwitch(),
+                    ),
+                ],
               ),
             ),
           ],
@@ -509,6 +536,57 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildFloatingModeSwitch() {
+    final isAmputationMode = _currentMode == BleedingMode.severeWithAmputation;
+    final buttonColor = isAmputationMode
+        ? AppColors.alertCrimson
+        : const Color(0xFF8B0000); // Dark Red
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: _toggleAmputationMode,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.95),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: buttonColor, width: 1.5),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.08),
+                blurRadius: 4,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isAmputationMode ? Icons.water_drop : Icons.content_cut,
+                size: 16,
+                color: buttonColor,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                isAmputationMode ? '출혈만 모드로 변경' : '절단 동반 모드로 변경',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: buttonColor,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(Icons.swap_horiz, size: 16, color: buttonColor),
+            ],
+          ),
+        ),
       ),
     );
   }
