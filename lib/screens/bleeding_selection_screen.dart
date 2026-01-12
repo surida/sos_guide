@@ -93,15 +93,6 @@ class BleedingSelectionScreen extends StatelessWidget {
                       mode: BleedingMode.nosebleed,
                       color: AppColors.cautionOrange,
                     ),
-                    const SizedBox(height: 16),
-                    _buildSelectionCard(
-                      context,
-                      title: '신체 절단 사고',
-                      subtitle: '신체 일부가 절단된 경우',
-                      icon: Icons.content_cut,
-                      mode: BleedingMode.amputation,
-                      color: const Color(0xFF8B0000), // Dark Red
-                    ),
                   ],
                 ),
               ),
@@ -126,11 +117,16 @@ class BleedingSelectionScreen extends StatelessWidget {
       elevation: 2,
       child: InkWell(
         onTap: () {
-          Navigator.pushNamed(
-            context,
-            '/bleeding_guide',
-            arguments: {'mode': mode},
-          );
+          // 대량/동맥 출혈인 경우 절단 동반 여부 확인
+          if (mode == BleedingMode.severe) {
+            Navigator.pushNamed(context, '/amputation_check');
+          } else {
+            Navigator.pushNamed(
+              context,
+              '/bleeding_guide',
+              arguments: {'mode': mode},
+            );
+          }
         },
         borderRadius: BorderRadius.circular(24),
         child: Container(

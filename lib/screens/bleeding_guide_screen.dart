@@ -7,8 +7,8 @@ import '../utils/constants.dart';
 enum BleedingMode {
   general, // 일반 외상 출혈 (4단계)
   severe, // 대량/동맥 출혈 (5단계)
+  severeWithAmputation, // 대량출혈 + 절단 (7단계)
   nosebleed, // 코피 (3단계)
-  amputation, // 신체 절단 (3단계)
 }
 
 /// Bleeding Guide Screen - Step-by-Step Layout
@@ -52,10 +52,10 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
         return _generalSteps;
       case BleedingMode.severe:
         return _severeSteps;
+      case BleedingMode.severeWithAmputation:
+        return _severeWithAmputationSteps;
       case BleedingMode.nosebleed:
         return _nosebleedSteps;
-      case BleedingMode.amputation:
-        return _amputationSteps;
     }
   }
 
@@ -235,22 +235,83 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
     ),
   ];
 
-  List<BleedingStep> get _amputationSteps => [
+  // 대량/동맥출혈 + 절단 통합 가이드 (7단계)
+  List<BleedingStep> get _severeWithAmputationSteps => [
+    // Step 1-5: 대량/동맥출혈 기본 단계 (severe와 동일)
     BleedingStep(
       stepNumber: 1,
-      totalSteps: 3,
-      title: '절단면 지혈',
+      totalSteps: 7,
+      title: '119 신고 및 안전 조치',
       instructions: [
-        BleedingInstruction(number: 1, text: '절단면에 멸균 거즈를 대고 압박지혈을 시행합니다.'),
-        BleedingInstruction(number: 2, text: '출혈이 심하면 지혈대를 사용할 수 있습니다.'),
-        BleedingInstruction(number: 3, text: '환자를 편안하게 눕히고 119에 신고합니다.'),
+        BleedingInstruction(number: 1, text: '즉시 119에 신고합니다.'),
+        BleedingInstruction(number: 2, text: '가능한 빨리 출혈을 멈추게 하는 것이 최우선입니다.'),
+        BleedingInstruction(number: 3, text: '가능하면 보호 장갑을 착용합니다.'),
       ],
-      imageAsset:
-          'assets/images/bleeding_illustrations/amputation_step1_pressure.png',
+      imageAsset: 'assets/images/bleeding_illustrations/severe_step1_call.png',
     ),
     BleedingStep(
       stepNumber: 2,
-      totalSteps: 3,
+      totalSteps: 7,
+      title: '출혈 부위 신속 확인',
+      instructions: [
+        BleedingInstruction(number: 1, text: '동맥 출혈 특징: 선홍색 피가 맥박에 맞춰 뿜어져 나옴'),
+        BleedingInstruction(number: 2, text: '출혈 부위를 신속하게 파악합니다.'),
+        BleedingInstruction(number: 3, text: '큰 이물질이 박혀 있다면 제거하지 마세요.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/severe_step2_identify.png',
+    ),
+    BleedingStep(
+      stepNumber: 3,
+      totalSteps: 7,
+      title: '강력한 직접 압박',
+      instructions: [
+        BleedingInstruction(number: 1, text: '가장 깨끗한 천이나 거즈로 상처를 강하게 압박합니다.'),
+        BleedingInstruction(number: 2, text: '체중을 실어 양손으로 세게 누릅니다.'),
+        BleedingInstruction(number: 3, text: '최소 10분 이상 절대 압박을 풀지 마세요.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/severe_step3_pressure.png',
+      hasTimer: true,
+    ),
+    BleedingStep(
+      stepNumber: 4,
+      totalSteps: 7,
+      title: '지혈대 사용',
+      instructions: [
+        BleedingInstruction(number: 1, text: '직접 압박으로 지혈이 안 되면 지혈대를 고려합니다.'),
+        BleedingInstruction(
+          number: 2,
+          text: '상처 부위보다 심장에 가까운 쪽(5~7cm 위)에 지혈대를 감습니다.',
+        ),
+        BleedingInstruction(number: 3, text: '피가 멈출 때까지 조입니다.'),
+        BleedingInstruction(number: 4, text: '중요: 지혈대 적용 시간을 반드시 기록하세요.'),
+      ],
+      imageAsset:
+          'assets/images/bleeding_illustrations/severe_step4_tourniquet.png',
+      warningText: '지혈대는 최후의 수단입니다. 잘못 사용하면 조직 손상을 유발할 수 있습니다.',
+    ),
+    BleedingStep(
+      stepNumber: 5,
+      totalSteps: 7,
+      title: '쇼크 예방',
+      instructions: [
+        BleedingInstruction(number: 1, text: '환자를 눕히고 다리를 15~30cm 높여줍니다.'),
+        BleedingInstruction(number: 2, text: '담요 등으로 체온을 유지시켜 줍니다.'),
+        BleedingInstruction(
+          number: 3,
+          text: '의식이 없어지면 심폐소생술을 준비하세요.',
+          actionRoute: '/cpr_guide',
+          actionLabel: 'CPR 이동',
+        ),
+        BleedingInstruction(number: 4, text: '구급대가 도착할 때까지 환자 상태를 계속 관찰합니다.'),
+      ],
+      imageAsset: 'assets/images/bleeding_illustrations/severe_step5_shock.png',
+    ),
+    // Step 6-7: 절단 부위 특수 처치
+    BleedingStep(
+      stepNumber: 6,
+      totalSteps: 7,
       title: '절단 부위 보관',
       instructions: [
         BleedingInstruction(
@@ -271,9 +332,9 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
       warningText: '절단 부위가 물이나 얼음에 직접 닿으면 조직이 손상되어 접합이 불가능할 수 있습니다.',
     ),
     BleedingStep(
-      stepNumber: 3,
-      totalSteps: 3,
-      title: '주의사항 및 이송',
+      stepNumber: 7,
+      totalSteps: 7,
+      title: '이송 주의사항',
       instructions: [
         BleedingInstruction(number: 1, text: '절단면을 씻거나 소독약, 연고 등을 절대 바르지 마세요.'),
         BleedingInstruction(number: 2, text: '절단된 부위와 환자를 함께 신속하게 병원으로 이송합니다.'),
@@ -392,6 +453,10 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                       ],
                       const SizedBox(height: 24),
                       _buildInstructions(),
+                      if (_currentStep.hasTimer) ...[
+                        const SizedBox(height: 32),
+                        _buildTimer(),
+                      ],
                       const SizedBox(height: 100),
                     ],
                   ),
@@ -502,10 +567,7 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(
-          minHeight: 120,
-          maxHeight: 220,
-        ),
+        constraints: const BoxConstraints(minHeight: 120, maxHeight: 220),
         decoration: BoxDecoration(color: Colors.grey[50]),
         child: Image.asset(
           _currentStep.imageAsset,
@@ -739,7 +801,10 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                   onPressed: _goToPreviousStep,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.bleedingRed,
-                    side: const BorderSide(color: AppColors.bleedingRed, width: 2),
+                    side: const BorderSide(
+                      color: AppColors.bleedingRed,
+                      width: 2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -770,7 +835,10 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                   children: [
                     Text(
                       _isLastStep ? '완료' : '다음 단계',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     if (!_isLastStep) ...[
                       const SizedBox(width: 8),
