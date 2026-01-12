@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../utils/constants.dart';
 
-
 class ChokingSelectionScreen extends StatelessWidget {
   const ChokingSelectionScreen({super.key});
 
@@ -70,11 +69,11 @@ class ChokingSelectionScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _call119(context),
+        onPressed: () => _callSOS(context),
         backgroundColor: AppColors.alertRed,
         icon: const Icon(Icons.phone_in_talk),
         label: const Text(
-          '119',
+          'SOS',
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
       ),
@@ -155,8 +154,11 @@ class ChokingSelectionScreen extends StatelessWidget {
     );
   }
 
-  void _call119(BuildContext context) async {
-    final Uri phoneUri = Uri(scheme: 'tel', path: '119');
+  void _callSOS(BuildContext context) async {
+    final Uri phoneUri = Uri(
+      scheme: 'tel',
+      path: AppStrings.defaultEmergencyNumber,
+    );
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {

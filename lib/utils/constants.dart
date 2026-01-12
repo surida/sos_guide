@@ -47,7 +47,7 @@ abstract final class AppStrings {
   static const String whatIsEmergency = '어떤 상황인가요?';
   static const String nextStep = '다음 단계';
   static const String previousStep = '이전 단계';
-  static const String callEmergency = '119 신고';
+  static const String callEmergency = 'SOS 호출';
   static const String settings = '설정';
   static const String emergencyContact = '비상 연락처';
   static const String save = '저장';

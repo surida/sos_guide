@@ -129,7 +129,7 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
         BleedingInstruction(number: 2, text: '가능하면 상처 부위를 심장보다 높게 올려줍니다.'),
         BleedingInstruction(
           number: 3,
-          text: '출혈이 계속되거나 상처가 깊다면 119에 신고하거나 병원을 방문하세요.',
+          text: '출혈이 계속되거나 상처가 깊다면 긴급 신고를 하거나 병원을 방문하세요.',
         ),
       ],
       imageAsset: 'assets/images/bleeding_illustrations/step4_bandage.png',
@@ -140,9 +140,9 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
     BleedingStep(
       stepNumber: 1,
       totalSteps: 5,
-      title: '119 신고 요청',
+      title: '긴급 신고 요청',
       instructions: [
-        BleedingInstruction(number: 1, text: '즉시 119에 신고를 요청하거나 직접 신고합니다.'),
+        BleedingInstruction(number: 1, text: '즉시 긴급 신고를 요청하거나 직접 신고합니다.'),
         BleedingInstruction(number: 2, text: '환자를 안전한 장소로 이동시킵니다.'),
         BleedingInstruction(number: 3, text: '가능하면 보호 장갑을 착용합니다.'),
       ],
@@ -257,9 +257,9 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
     BleedingStep(
       stepNumber: 1,
       totalSteps: 7,
-      title: '119 신고 및 안전 조치',
+      title: '긴급 신고 및 안전 조치',
       instructions: [
-        BleedingInstruction(number: 1, text: '즉시 119에 신고합니다.'),
+        BleedingInstruction(number: 1, text: '즉시 긴급 신고를 합니다.'),
         BleedingInstruction(number: 2, text: '가능한 빨리 출혈을 멈추게 하는 것이 최우선입니다.'),
         BleedingInstruction(number: 3, text: '가능하면 보호 장갑을 착용합니다.'),
       ],
@@ -408,7 +408,7 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('10분 압박 완료'),
-        content: const Text('출혈이 멈췄는지 확인하세요.\n계속 출혈이 있다면 압박을 유지하고 119에 신고하세요.'),
+        content: const Text('출혈이 멈췄는지 확인하세요.\n계속 출혈이 있다면 압박을 유지하고 긴급 신고를 하세요.'),
         actions: [
           TextButton(
             onPressed: () {
@@ -428,8 +428,11 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
     return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
   }
 
-  void _call119() async {
-    final Uri phoneUri = Uri(scheme: 'tel', path: '119');
+  void _callSOS() async {
+    final Uri phoneUri = Uri(
+      scheme: 'tel',
+      path: AppStrings.defaultEmergencyNumber,
+    );
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {
@@ -525,13 +528,13 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
             ),
           ),
           TextButton(
-            onPressed: _call119,
+            onPressed: _callSOS,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.bleedingRed,
               padding: const EdgeInsets.symmetric(horizontal: 12),
             ),
             child: const Text(
-              '119 호출',
+              'SOS 호출',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),

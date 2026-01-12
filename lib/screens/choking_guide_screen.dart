@@ -81,7 +81,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ),
             ChokingInstruction(
               number: 2,
-              text: '소리를 못 내거나 기침을 못하면 즉시 119에 신고를 요청합니다.',
+              text: '소리를 못 내거나 기침을 못하면 즉시 긴급 신고를 요청합니다.',
             ),
           ],
           imageAsset: 'assets/images/heimlich_illustrations/step1.png',
@@ -146,8 +146,11 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
   bool get _isFirstStep => _currentStepIndex == 0;
   bool get _isLastStep => _currentStepIndex == _steps.length - 1;
 
-  void _call119() async {
-    final Uri phoneUri = Uri(scheme: 'tel', path: '119');
+  void _callSOS() async {
+    final Uri phoneUri = Uri(
+      scheme: 'tel',
+      path: AppStrings.defaultEmergencyNumber,
+    );
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {
@@ -224,13 +227,13 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
             ),
           ),
           TextButton(
-            onPressed: _call119,
+            onPressed: _callSOS,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.alertRed,
               padding: const EdgeInsets.symmetric(horizontal: 12),
             ),
             child: const Text(
-              '119 호출',
+              'SOS 호출',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
@@ -293,10 +296,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(
-          minHeight: 120,
-          maxHeight: 220,
-        ),
+        constraints: const BoxConstraints(minHeight: 120, maxHeight: 220),
         decoration: BoxDecoration(color: Colors.grey[50]),
         child: Image.asset(
           _currentStep.imageAsset,
@@ -365,13 +365,20 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
                           child: GestureDetector(
                             onTap: () {
                               // 영아 모드에서 CPR 가이드로 이동 시 소아/익수 모드로 시작
-                              debugPrint('🔍 Choking - isInfantMode: ${widget.isInfantMode}');
-                              debugPrint('🔍 Choking - actionRoute: ${instruction.actionRoute}');
-                              final arguments = (widget.isInfantMode &&
+                              debugPrint(
+                                '🔍 Choking - isInfantMode: ${widget.isInfantMode}',
+                              );
+                              debugPrint(
+                                '🔍 Choking - actionRoute: ${instruction.actionRoute}',
+                              );
+                              final arguments =
+                                  (widget.isInfantMode &&
                                       instruction.actionRoute == '/cpr_guide')
                                   ? {'startInPediatricMode': true}
                                   : null;
-                              debugPrint('🔍 Choking - arguments to pass: $arguments');
+                              debugPrint(
+                                '🔍 Choking - arguments to pass: $arguments',
+                              );
                               Navigator.pushNamed(
                                 context,
                                 instruction.actionRoute!,
@@ -446,7 +453,10 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
                   onPressed: _goToPreviousStep,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.airwayBlue,
-                    side: const BorderSide(color: AppColors.airwayBlue, width: 2),
+                    side: const BorderSide(
+                      color: AppColors.airwayBlue,
+                      width: 2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -477,7 +487,10 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
                   children: [
                     Text(
                       _isLastStep ? '완료' : '다음 단계',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     if (!_isLastStep) ...[
                       const SizedBox(width: 8),

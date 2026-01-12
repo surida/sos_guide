@@ -69,11 +69,11 @@ class _SeizureGuideScreenState extends State<SeizureGuideScreen> {
     SeizureStep(
       stepNumber: 4,
       totalSteps: 4,
-      title: '119 신고 및 회복',
+      title: '긴급 신고 및 회복',
       instructions: [
         SeizureInstruction(
           number: 1,
-          text: '발작이 5분 이상 지속되면 즉시 119에 신고하고 병원으로 가야 합니다.',
+          text: '발작이 5분 이상 지속되면 즉시 긴급 신고를 하고 병원으로 가야 합니다.',
         ),
         SeizureInstruction(
           number: 2,
@@ -89,8 +89,11 @@ class _SeizureGuideScreenState extends State<SeizureGuideScreen> {
   bool get _isFirstStep => _currentStepIndex == 0;
   bool get _isLastStep => _currentStepIndex == _steps.length - 1;
 
-  void _call119() async {
-    final Uri phoneUri = Uri(scheme: 'tel', path: '119');
+  void _callSOS() async {
+    final Uri phoneUri = Uri(
+      scheme: 'tel',
+      path: AppStrings.defaultEmergencyNumber,
+    );
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {
@@ -171,13 +174,13 @@ class _SeizureGuideScreenState extends State<SeizureGuideScreen> {
             ),
           ),
           TextButton(
-            onPressed: _call119,
+            onPressed: _callSOS,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.alertRed, // Reuse red for emergency
               padding: const EdgeInsets.symmetric(horizontal: 12),
             ),
             child: const Text(
-              '119 호출',
+              'SOS 호출',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
@@ -240,10 +243,7 @@ class _SeizureGuideScreenState extends State<SeizureGuideScreen> {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(
-          minHeight: 120,
-          maxHeight: 220,
-        ),
+        constraints: const BoxConstraints(minHeight: 120, maxHeight: 220),
         decoration: BoxDecoration(color: Colors.grey[50]),
         child: Image.asset(
           _currentStep.imageAsset,
@@ -391,7 +391,10 @@ class _SeizureGuideScreenState extends State<SeizureGuideScreen> {
                   children: [
                     Text(
                       _isLastStep ? '완료' : '다음 단계',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     if (!_isLastStep) ...[
                       const SizedBox(width: 8),

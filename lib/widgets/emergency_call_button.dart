@@ -55,7 +55,7 @@ class EmergencyCallButton extends StatelessWidget {
               Icon(Icons.phone_in_talk, color: Colors.white, size: 28),
               SizedBox(height: 2),
               Text(
-                '119',
+                'SOS',
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -78,8 +78,8 @@ class EmergencyCallButton extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('119 신고'),
-        content: const Text('119에 전화를 거시겠습니까?'),
+        title: const Text('긴급 전화'),
+        content: const Text('긴급 전화를 거시겠습니까?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),

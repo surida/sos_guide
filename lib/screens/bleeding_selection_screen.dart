@@ -20,10 +20,10 @@ class BleedingSelectionScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: ElevatedButton.icon(
-              onPressed: () => _call119(context),
+              onPressed: () => _callSOS(context),
               icon: const Icon(Icons.phone_in_talk, size: 18),
               label: const Text(
-                '119',
+                'SOS',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               style: ElevatedButton.styleFrom(
@@ -179,8 +179,11 @@ class BleedingSelectionScreen extends StatelessWidget {
     );
   }
 
-  void _call119(BuildContext context) async {
-    final Uri phoneUri = Uri(scheme: 'tel', path: '119');
+  void _callSOS(BuildContext context) async {
+    final Uri phoneUri = Uri(
+      scheme: 'tel',
+      path: AppStrings.defaultEmergencyNumber,
+    );
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {

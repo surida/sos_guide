@@ -142,7 +142,9 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
       debugPrint('🔍 CPR Guide - args received: $args');
       debugPrint('🔍 CPR Guide - args type: ${args.runtimeType}');
       if (args is Map<String, dynamic>) {
-        debugPrint('🔍 CPR Guide - startInPediatricMode: ${args['startInPediatricMode']}');
+        debugPrint(
+          '🔍 CPR Guide - startInPediatricMode: ${args['startInPediatricMode']}',
+        );
         // startInPediatricMode: true면 소아/익수 모드로 시작
         if (args['startInPediatricMode'] == true) {
           debugPrint('✅ CPR Guide - Setting to Pediatric Mode!');
@@ -228,11 +230,11 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
     );
   }
 
-  void _call119() {
+  void _callSOS() {
     // URL launcher implementation
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('119에 전화를 겁니다...')));
+    ).showSnackBar(const SnackBar(content: Text('긴급 전화를 겁니다...')));
   }
 
   @override
@@ -376,13 +378,13 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
             ),
           ),
           TextButton(
-            onPressed: _call119,
+            onPressed: _callSOS,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.alertRed,
               padding: const EdgeInsets.symmetric(horizontal: 12),
             ),
             child: const Text(
-              '119 호출',
+              'SOS 호출',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
@@ -447,13 +449,8 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(
-          minHeight: 120,
-          maxHeight: 220,
-        ),
-        decoration: BoxDecoration(
-          color: Colors.grey[50],
-        ),
+        constraints: const BoxConstraints(minHeight: 120, maxHeight: 220),
+        decoration: BoxDecoration(color: Colors.grey[50]),
         child: Image.asset(
           _currentStep.imageAsset,
           fit: BoxFit.fitWidth,
@@ -649,7 +646,10 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
                   children: [
                     Text(
                       _isLastStep ? '완료' : '다음 단계',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     if (!_isLastStep) ...[
                       const SizedBox(width: 8),
