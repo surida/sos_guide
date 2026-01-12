@@ -29,11 +29,15 @@ class EmergencyCallButton extends StatelessWidget {
         onLongPress: customContact != null
             ? () => _callNumber(context, customContact!)
             : null,
-        child: Container(
-          width:
-              64, // Slightly smaller than extended FAB but large enough for tap
-          height: 64,
-          decoration: BoxDecoration(
+        child: Semantics(
+          button: true,
+          label: AppStrings.callEmergency,
+          hint: customContact != null ? AppStrings.callEmergencyHint : null,
+          child: Container(
+            width:
+                64, // Slightly smaller than extended FAB but large enough for tap
+            height: 64,
+            decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
             border: Border.all(
@@ -64,6 +68,7 @@ class EmergencyCallButton extends StatelessWidget {
               ),
             ],
           ),
+        ),
         ),
       ),
     );
