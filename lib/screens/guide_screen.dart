@@ -267,10 +267,10 @@ class _GuideScreenState extends State<GuideScreen> {
         return Icons.air;
       case 's_burn':
         return Icons.local_fire_department;
-      case 's_earthquake':
-        return Icons.vibration;
       case 's_fire':
         return Icons.whatshot;
+      case 's_seizure':
+        return Icons.psychology;
       default:
         return Icons.emergency;
     }

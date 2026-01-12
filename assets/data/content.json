@@ -191,38 +191,6 @@
       "icon": "assets/images/icon_disaster.png",
       "situations": [
         {
-          "id": "s_earthquake",
-          "title": "지진",
-          "subtitle": "땅이 흔들려요",
-          "color": "#30D158",
-          "steps": [
-            {
-              "order": 1,
-              "title": "머리 보호",
-              "text": "테이블 아래로 들어가 머리를 보호하세요.",
-              "image": "assets/images/earthquake_step1.png",
-              "voice": "",
-              "timer_seconds": 0
-            },
-            {
-              "order": 2,
-              "title": "가스/전기 차단",
-              "text": "흔들림이 멈추면 신발을 신고 가스와 전기를 차단하세요.",
-              "image": "assets/images/earthquake_step2.png",
-              "voice": "",
-              "timer_seconds": 0
-            },
-            {
-              "order": 3,
-              "title": "계단 대피",
-              "text": "엘리베이터를 사용하지 말고 계단으로 대피하세요.",
-              "image": "assets/images/earthquake_step3.png",
-              "voice": "",
-              "timer_seconds": 0
-            }
-          ]
-        },
-        {
           "id": "s_fire",
           "title": "화재",
           "subtitle": "불이 났어요",
