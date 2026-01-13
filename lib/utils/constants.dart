@@ -51,4 +51,5 @@ abstract final class AppStrings {
   static const String settings = '설정';
   static const String emergencyContact = '비상 연락처';
   static const String save = '저장';
+  static const String callEmergencyHint = '길게 눌러 비상 연락처 연결';
 }

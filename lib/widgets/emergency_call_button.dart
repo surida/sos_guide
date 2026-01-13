@@ -24,12 +24,21 @@ class EmergencyCallButton extends StatelessWidget {
       padding: const EdgeInsets.only(
         bottom: 80.0,
       ), // Raise position significantly to avoid bottom nav bar
-      child: GestureDetector(
+      child: Semantics(
+        button: true,
+        label: AppStrings.callEmergency,
+        hint: customContact != null ? AppStrings.callEmergencyHint : null,
         onTap: () => _showCallDialog(context),
         onLongPress: customContact != null
             ? () => _callNumber(context, customContact!)
             : null,
-        child: Container(
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: () => _showCallDialog(context),
+          onLongPress: customContact != null
+              ? () => _callNumber(context, customContact!)
+              : null,
+          child: Container(
           width:
               64, // Slightly smaller than extended FAB but large enough for tap
           height: 64,
@@ -65,6 +74,7 @@ class EmergencyCallButton extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }
