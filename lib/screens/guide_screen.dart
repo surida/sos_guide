@@ -56,95 +56,212 @@ class _GuideScreenState extends State<GuideScreen> {
 
   Widget _buildHeader(BuildContext context) {
     return Container(
-      color: widget.situation.color,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSizes.padding,
-        vertical: AppSizes.paddingSmall,
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
-          ),
-          Expanded(
-            child: Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  'Step ${_currentStepIndex + 1} / ${widget.situation.steps.length}',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.close, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
+      decoration: BoxDecoration(
+        color: widget.situation.color,
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: widget.situation.color.withValues(alpha: 0.3),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
+      ),
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.padding,
+        12,
+        AppSizes.padding,
+        24,
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Row(
+              children: [
+                IconButton(
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.white.withValues(alpha: 0.2),
+                    padding: const EdgeInsets.all(8),
+                  ),
+                ),
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      widget.situation.title,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(
+                    Icons.close_rounded,
+                    color: Colors.white,
+                    size: 24,
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.white.withValues(alpha: 0.2),
+                    padding: const EdgeInsets.all(8),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            // Modern Progress Indicator
+            Row(
+              children: [
+                Text(
+                  'Step ${_currentStepIndex + 1}',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  '${widget.situation.steps.length}',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.6),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: (_currentStepIndex + 1) / widget.situation.steps.length,
+                backgroundColor: Colors.white.withValues(alpha: 0.2),
+                valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+                minHeight: 6,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildStepContent(BuildContext context) {
     return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
+          const SizedBox(height: 24), // Added top spacing
           _buildImageSection(),
           Padding(
             padding: const EdgeInsets.all(AppSizes.paddingLarge),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  _currentStep.title.isNotEmpty
-                      ? _currentStep.title
-                      : widget.situation.title,
-                  style: Theme.of(context).textTheme.displayLarge,
-                ),
-                if (_currentStep.title.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    widget.situation.title,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.softText,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: AppSizes.paddingSmall),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border(
-                      left: BorderSide(color: widget.situation.color, width: 4),
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: Column(
+                    key: ValueKey<int>(_currentStepIndex),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _currentStep.title.isNotEmpty
+                            ? _currentStep.title
+                            : widget.situation.title,
+                        style: Theme.of(context).textTheme.displayLarge
+                            ?.copyWith(fontSize: 28, height: 1.2),
                       ),
+                      if (_currentStep.title.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: widget.situation.color.withValues(
+                              alpha: 0.1,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            widget.situation.title,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: widget.situation.color,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
-                  child: Text(
-                    _currentStep.text,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyLarge?.copyWith(height: 1.6),
+                ),
+                const SizedBox(height: 24),
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF000000).withValues(alpha: 0.05),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                    border: Border.all(
+                      color: Colors.grey.withValues(alpha: 0.1),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: widget.situation.color.withValues(
+                                alpha: 0.1,
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.info_outline_rounded,
+                              color: widget.situation.color,
+                              size: 20,
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Text(
+                              _currentStep.text,
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(
+                                    height: 1.6,
+                                    fontSize: 17,
+                                    color: const Color(0xFF374151),
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
                 if (_currentStep.hasTimer) ...[
@@ -166,6 +283,7 @@ class _GuideScreenState extends State<GuideScreen> {
                     color: widget.situation.color,
                   ),
                 ],
+                const SizedBox(height: 40), // Bottom padding
               ],
             ),
           ),
@@ -201,7 +319,7 @@ class _GuideScreenState extends State<GuideScreen> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -241,14 +359,14 @@ class _GuideScreenState extends State<GuideScreen> {
           Icon(
             _getStepIcon(),
             size: 80,
-            color: widget.situation.color.withOpacity(0.5),
+            color: widget.situation.color.withValues(alpha: 0.5),
           ),
           const SizedBox(height: 8),
           Text(
             'Step ${_currentStepIndex + 1}',
             style: TextStyle(
               fontSize: 16,
-              color: widget.situation.color.withOpacity(0.5),
+              color: widget.situation.color.withValues(alpha: 0.5),
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -279,7 +397,7 @@ class _GuideScreenState extends State<GuideScreen> {
         color: AppColors.medicalWhite,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

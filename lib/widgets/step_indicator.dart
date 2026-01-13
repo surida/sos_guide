@@ -29,7 +29,7 @@ class StepIndicator extends StatelessWidget {
             color: isActive
                 ? activeColor
                 : isPast
-                ? activeColor.withOpacity(0.5)
+                ? activeColor.withValues(alpha: 0.5)
                 : AppColors.calmGrey, // Using calmGrey for pending
             borderRadius: BorderRadius.circular(4),
           ),

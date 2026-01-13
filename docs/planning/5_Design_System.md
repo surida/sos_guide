@@ -77,7 +77,7 @@
 
 ### 3.1. Situation Card (메인 화면)
 *   **Background**: `White` (#FFFFFF)
-*   **Icon Container**: `ThemeColor`의 10% 투명도 배경 (`Color.withOpacity(0.1)`).
+*   **Icon Container**: `ThemeColor`의 10% 투명도 배경 (`Color.withValues(alpha: 0.1)`).
 *   **Icon Color**: `ThemeColor`.
 *   **Title Text**: `Black`.
 *   **Border**: 선택 시 `ThemeColor`로 2px 강조.

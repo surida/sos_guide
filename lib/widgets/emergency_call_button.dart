@@ -35,14 +35,16 @@ class EmergencyCallButton extends StatelessWidget {
           height: 64,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
+            color: AppColors.alertRed.withValues(
+              alpha: 0.8,
+            ), // Semi-transparent
             border: Border.all(
-              color: borderColor ?? Colors.white.withOpacity(0.5),
+              color: borderColor ?? Colors.white.withValues(alpha: 0.5),
               width: 2,
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.alertRed.withOpacity(0.4),
+                color: AppColors.alertRed.withValues(alpha: 0.4),
                 blurRadius: 10,
                 spreadRadius: 2,
                 offset: const Offset(0, 4),

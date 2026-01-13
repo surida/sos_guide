@@ -315,7 +315,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: _isHandsOnlyMode ? Colors.grey[300]! : AppColors.alertRed,
@@ -323,7 +323,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 4,
                 offset: const Offset(0, 2),
               ),
@@ -368,7 +368,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -566,7 +566,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
                   boxShadow: _isPulse
                       ? [
                           BoxShadow(
-                            color: AppColors.alertRed.withOpacity(0.4),
+                            color: AppColors.alertRed.withValues(alpha: 0.4),
                             blurRadius: 30,
                             spreadRadius: 10,
                           ),
