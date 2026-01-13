@@ -25,12 +25,33 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFFAFAFA), // Slightly off-white background
       appBar: AppBar(
-        title: const Text(AppStrings.appName),
+        title: Row(
+          children: [
+            const Icon(
+              Icons.shield_outlined,
+              color: AppColors.trustBlue,
+              size: 28,
+            ),
+            const SizedBox(width: 8),
+            const Text(AppStrings.appName),
+          ],
+        ),
+        titleSpacing: 24,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () => Navigator.pushNamed(context, '/settings'),
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: IconButton(
+              icon: const Icon(Icons.settings_outlined, size: 28),
+              onPressed: () => Navigator.pushNamed(context, '/settings'),
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white,
+                shape: const CircleBorder(),
+                elevation: 2,
+                shadowColor: Colors.black12,
+              ),
+            ),
           ),
         ],
       ),
@@ -46,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Icon(
-                    Icons.error_outline,
+                    Icons.error_outline_rounded,
                     size: 64,
                     color: AppColors.alertRed,
                   ),
@@ -54,6 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     dataProvider.error ?? 'Unknown error',
                     textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: AppSizes.padding),
                   ElevatedButton(
@@ -75,55 +97,70 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildEmergencyButton(BuildContext context) {
-    // Legacy button - kept for reference if needed, but unused in new design
-    // Use FloatingActionButton instead
-    return const SizedBox.shrink();
-  }
-
   Widget _buildContent(BuildContext context, DataProvider dataProvider) {
     final situations = dataProvider.allSituations;
 
     return SafeArea(
       child: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.all(AppSizes.padding),
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildOfflineIndicator(),
-                  const SizedBox(height: AppSizes.paddingLarge),
+                  const SizedBox(height: 24),
                   Text(
-                    AppStrings.whatIsEmergency,
-                    style: Theme.of(context).textTheme.displayLarge,
+                    '응급 상황인가요?',
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                      color: const Color(0xFF1F2937),
+                    ),
                   ),
-                  const SizedBox(height: AppSizes.padding),
+                  const SizedBox(height: 8),
+                  Text(
+                    '상황에 맞는 카드를 선택하세요',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(color: AppColors.softText),
+                  ),
                 ],
               ),
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSizes.padding),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                crossAxisSpacing: AppSizes.padding,
-                mainAxisSpacing: AppSizes.padding,
-                childAspectRatio: 1.0,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: 0.85, // Taller cards
               ),
               delegate: SliverChildBuilderDelegate((context, index) {
                 final situation = situations[index];
-                return SituationCard(
-                  situation: situation,
-                  onTap: () => _navigateToGuide(context, situation),
+                // Staggered Animation Wrapper
+                return TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.0, end: 1.0),
+                  duration: const Duration(milliseconds: 600),
+                  curve: Curves.easeOutQuart,
+                  builder: (context, value, child) {
+                    return Transform.translate(
+                      offset: Offset(0, 30 * (1 - value)),
+                      child: Opacity(opacity: value, child: child),
+                    );
+                  },
+                  child: SituationCard(
+                    situation: situation,
+                    onTap: () => _navigateToGuide(context, situation),
+                  ),
                 );
               }, childCount: situations.length),
             ),
           ),
           const SliverToBoxAdapter(
-            child: SizedBox(height: AppSizes.paddingLarge),
+            child: SizedBox(height: 100), // Bottom padding for FAB
           ),
         ],
       ),
@@ -132,22 +169,32 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildOfflineIndicator() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.success.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.success.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: AppColors.success.withValues(alpha: 0.2)),
       ),
-      child: const Row(
+
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_circle, color: AppColors.success, size: 16),
-          SizedBox(width: 6),
-          Text(
-            AppStrings.offlineModeActive,
+          Container(
+            width: 8,
+            height: 8,
+            decoration: const BoxDecoration(
+              color: AppColors.success,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 8),
+          const Text(
+            'Offline Ready',
             style: TextStyle(
               color: AppColors.success,
               fontSize: 12,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
             ),
           ),
         ],
@@ -156,7 +203,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToGuide(BuildContext context, Situation situation) {
-    // Route specialized guides to dedicated screens
     if (situation.id == 's_cpr') {
       Navigator.pushNamed(context, '/cpr_guide');
     } else if (situation.id == 's_choking') {
@@ -168,9 +214,5 @@ class _HomeScreenState extends State<HomeScreen> {
     } else {
       Navigator.pushNamed(context, '/guide', arguments: situation);
     }
-  }
-
-  void _makeEmergencyCall() {
-    // Will be implemented with url_launcher in M3
   }
 }

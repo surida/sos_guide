@@ -43,6 +43,7 @@ dependencies:
 
   # Local Storage (for user settings)
   shared_preferences: ^2.5.4
+  google_fonts: ^7.0.1
 
 dev_dependencies:
   flutter_test:

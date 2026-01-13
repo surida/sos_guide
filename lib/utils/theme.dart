@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'constants.dart';
 
 ThemeData createAppTheme() {
+  final baseTextTheme = GoogleFonts.interTextTheme();
+  final displayTextTheme = GoogleFonts.outfitTextTheme();
+
   return ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
@@ -12,55 +16,65 @@ ThemeData createAppTheme() {
       surface: AppColors.medicalWhite,
     ),
     scaffoldBackgroundColor: AppColors.medicalWhite,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.trustBlue,
-      foregroundColor: AppColors.medicalWhite,
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent, // Modern transparent app bar
+      foregroundColor: AppColors.textBlack,
       elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        fontSize: AppSizes.button,
-        fontWeight: FontWeight.bold,
-        color: AppColors.medicalWhite,
+      centerTitle: false, // Left align for more modern feel
+      titleTextStyle: displayTextTheme.titleLarge?.copyWith(
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: AppColors.textBlack,
+        letterSpacing: -0.5,
       ),
+      iconTheme: const IconThemeData(color: AppColors.textBlack),
     ),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
+    textTheme: baseTextTheme.copyWith(
+      displayLarge: displayTextTheme.displayLarge?.copyWith(
         fontSize: AppSizes.h1,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w800,
         color: AppColors.textBlack,
+        letterSpacing: -1.0,
+        height: 1.1,
       ),
-      displayMedium: TextStyle(
+      displayMedium: displayTextTheme.displayMedium?.copyWith(
         fontSize: AppSizes.h2,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w700,
         color: AppColors.textBlack,
+        letterSpacing: -0.5,
+        height: 1.2,
       ),
-      bodyLarge: TextStyle(
+      bodyLarge: baseTextTheme.bodyLarge?.copyWith(
         fontSize: AppSizes.body,
-        fontWeight: FontWeight.normal,
+        fontWeight: FontWeight.w400,
         color: AppColors.textBlack,
+        height: 1.5,
       ),
-      bodyMedium: TextStyle(
+      bodyMedium: baseTextTheme.bodyMedium?.copyWith(
         fontSize: 16,
-        fontWeight: FontWeight.normal,
+        fontWeight: FontWeight.w400,
         color: AppColors.softText,
+        height: 1.5,
       ),
-      labelLarge: TextStyle(
+      labelLarge: displayTextTheme.labelLarge?.copyWith(
         fontSize: AppSizes.button,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w600,
         color: AppColors.medicalWhite,
+        letterSpacing: 0.5,
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.trustBlue,
         foregroundColor: AppColors.medicalWhite,
+        elevation: 0,
         minimumSize: const Size(double.infinity, AppSizes.buttonHeight),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSizes.cardRadius),
+          borderRadius: BorderRadius.circular(20), // More rounded modern look
         ),
-        textStyle: const TextStyle(
+        textStyle: displayTextTheme.labelLarge?.copyWith(
           fontSize: AppSizes.button,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w700,
         ),
       ),
     ),
@@ -68,12 +82,14 @@ ThemeData createAppTheme() {
       color: AppColors.calmGrey,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSizes.cardRadius),
+        borderRadius: BorderRadius.circular(24), // Softer corners
       ),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: AppColors.alertRed,
       foregroundColor: AppColors.medicalWhite,
+      elevation: 4,
+      shape: CircleBorder(), // Classic circle or RRect
     ),
   );
 }
@@ -93,6 +109,6 @@ class SituationTheme {
     return SituationTheme(primaryColor: color);
   }
 
-  Color get lightBackground => primaryColor.withOpacity(0.1);
-  Color get checkBackground => primaryColor.withOpacity(0.08);
+  Color get lightBackground => primaryColor.withValues(alpha: 0.1);
+  Color get checkBackground => primaryColor.withValues(alpha: 0.08);
 }
