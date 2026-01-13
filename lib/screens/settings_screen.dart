@@ -44,6 +44,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.calmGrey,
+      // Resize to avoid bottom inset (keyboard) is handled by Scaffold by default,
+      // but we want our bottom bar to sit on top of the keyboard or stay at bottom.
+      resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: Consumer<SettingsProvider>(
           builder: (context, settingsProvider, child) {
@@ -56,7 +59,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildHeader(),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(20),
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(
+                      20,
+                      20,
+                      20,
+                      100,
+                    ), // Bottom padding for content
                     child: Column(
                       children: [
                         _buildCurrentNumberCard(settingsProvider),
@@ -66,11 +75,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         _buildAppInfoCard(),
                         const SizedBox(height: 20),
                         _buildOfflineInfoCard(),
-                        const SizedBox(height: 40),
                       ],
                     ),
                   ),
                 ),
+                _buildBottomActionArea(settingsProvider),
               ],
             );
           },
@@ -79,34 +88,161 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildBottomActionArea(SettingsProvider provider) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
+            blurRadius: 10,
+            offset: const Offset(0, -5),
           ),
         ],
       ),
-      child: Row(
-        children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.pop(context),
-          ),
-          const Expanded(
-            child: Text(
-              '설정',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_hasChanges)
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: AppColors.warning.withValues(alpha: 0.5),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.info_outline,
+                      size: 16,
+                      color: Color(0xFFB45309), // Darker orange
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '변경사항이 있습니다. 저장해주세요.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: const Color(0xFFB45309),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: _hasChanges
+                          ? () => _saveSettings(provider)
+                          : null,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.trustBlue,
+                        foregroundColor: Colors.white,
+                        disabledBackgroundColor: Colors.grey[300],
+                        elevation: _hasChanges ? 4 : 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      child: const Text(
+                        '저장하기',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (provider.hasEmergencyContact) ...[
+                  const SizedBox(width: 12),
+                  SizedBox(
+                    height: 56,
+                    child: OutlinedButton(
+                      onPressed: () => _clearEmergencyContact(provider),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.alertRed,
+                        side: const BorderSide(color: AppColors.alertRed),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                      ),
+                      child: const Text(
+                        '초기화',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
-          const SizedBox(width: 48), // 균형 맞춤
         ],
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Row(
+          children: [
+            IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+              onPressed: () => Navigator.pop(context),
+              style: IconButton.styleFrom(
+                backgroundColor: AppColors.calmGrey,
+                padding: const EdgeInsets.all(8),
+              ),
+            ),
+            const Expanded(
+              child: Text(
+                '설정',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textBlack,
+                ),
+              ),
+            ),
+            const SizedBox(width: 40), // Balance the icon width
+          ],
+        ),
       ),
     );
   }
@@ -220,41 +356,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
-                  Icons.edit,
+                  Icons.edit_note_rounded,
                   color: AppColors.alertRed,
-                  size: 20,
+                  size: 24,
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
-                '비상 연락처 변경',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textBlack,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    '비상 연락처 변경',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textBlack,
+                    ),
+                  ),
+                  Text(
+                    'SOS 버튼을 누를 때 연결될 번호',
+                    style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           TextField(
             controller: _emergencyContactController,
             keyboardType: TextInputType.phone,
             onChanged: (value) => setState(() => _hasChanges = true),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.0,
+            ),
             decoration: InputDecoration(
               hintText: '010-0000-0000',
-              hintStyle: TextStyle(color: Colors.grey[400]),
-              prefixIcon: const Icon(Icons.phone, color: AppColors.softText),
+              hintStyle: TextStyle(
+                color: Colors.grey[400],
+                fontSize: 18,
+                letterSpacing: 1.0,
+              ),
+              prefixIcon: Container(
+                margin: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.all(12),
+                child: const Icon(Icons.phone, color: AppColors.softText),
+              ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide(color: Colors.grey[300]!),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide(color: Colors.grey[300]!),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(16),
                 borderSide: const BorderSide(
                   color: AppColors.trustBlue,
                   width: 2,
@@ -264,58 +422,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
               fillColor: Colors.grey[50],
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 14,
+                vertical: 16,
               ),
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            '입력하지 않으면 기본 번호(${kDebugMode ? "118" : "119"})가 사용됩니다.',
-            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: _hasChanges ? () => _saveSettings(provider) : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.trustBlue,
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor: Colors.grey[300],
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text(
-                    '저장',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-              if (provider.hasEmergencyContact) ...[
-                const SizedBox(width: 12),
-                OutlinedButton(
-                  onPressed: () => _clearEmergencyContact(provider),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.alertRed,
-                    side: const BorderSide(color: AppColors.alertRed),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14,
-                      horizontal: 20,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text(
-                    '초기화',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.calmGrey,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline, size: 16, color: Colors.grey[600]),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '입력하지 않으면 기본 번호(${kDebugMode ? "118" : "119"})가 자동으로 사용됩니다.',
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ),
               ],
-            ],
+            ),
           ),
         ],
       ),
