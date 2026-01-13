@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:async';
+import '../providers/settings_provider.dart';
 import '../utils/constants.dart';
 
 /// Bleeding Control Mode
@@ -429,10 +431,10 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
   }
 
   void _callSOS() async {
-    final Uri phoneUri = Uri(
-      scheme: 'tel',
-      path: AppStrings.defaultEmergencyNumber,
-    );
+    final emergencyNumber = context
+        .read<SettingsProvider>()
+        .effectiveEmergencyNumber;
+    final Uri phoneUri = Uri(scheme: 'tel', path: emergencyNumber);
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {
@@ -527,15 +529,23 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
-          TextButton(
+          ElevatedButton.icon(
             onPressed: _callSOS,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.bleedingRed,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+            icon: const Icon(Icons.phone_in_talk, size: 18),
+            label: const Text(
+              'SOS',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
-            child: const Text(
-              'SOS 호출',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.alertRed,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              minimumSize: const Size(0, 0),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
             ),
           ),
         ],

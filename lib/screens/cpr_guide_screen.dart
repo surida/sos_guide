@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:async';
 import '../utils/constants.dart';
 
@@ -230,11 +231,20 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
     );
   }
 
-  void _callSOS() {
-    // URL launcher implementation
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('긴급 전화를 겁니다...')));
+  void _callSOS() async {
+    final Uri phoneUri = Uri(
+      scheme: 'tel',
+      path: AppStrings.defaultEmergencyNumber,
+    );
+    if (await canLaunchUrl(phoneUri)) {
+      await launchUrl(phoneUri);
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('전화 앱을 실행할 수 없습니다.')));
+      }
+    }
   }
 
   @override
@@ -377,15 +387,23 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
-          TextButton(
+          ElevatedButton.icon(
             onPressed: _callSOS,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.alertRed,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+            icon: const Icon(Icons.phone_in_talk, size: 18),
+            label: const Text(
+              'SOS',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
-            child: const Text(
-              'SOS 호출',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.alertRed,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              minimumSize: const Size(0, 0),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
             ),
           ),
         ],

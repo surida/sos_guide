@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../providers/settings_provider.dart';
 import '../utils/constants.dart';
 
 class ChokingSelectionScreen extends StatelessWidget {
@@ -155,9 +157,10 @@ class ChokingSelectionScreen extends StatelessWidget {
   }
 
   void _callSOS(BuildContext context) async {
+    final emergencyNumber = context.read<SettingsProvider>().effectiveEmergencyNumber;
     final Uri phoneUri = Uri(
       scheme: 'tel',
-      path: AppStrings.defaultEmergencyNumber,
+      path: emergencyNumber,
     );
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
