@@ -42,47 +42,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.calmGrey,
-      // Resize to avoid bottom inset (keyboard) is handled by Scaffold by default,
-      // but we want our bottom bar to sit on top of the keyboard or stay at bottom.
-      resizeToAvoidBottomInset: true,
-      body: SafeArea(
-        child: Consumer<SettingsProvider>(
-          builder: (context, settingsProvider, child) {
-            if (settingsProvider.isLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        backgroundColor: AppColors.calmGrey,
+        // Resize to avoid bottom inset (keyboard) is handled by Scaffold by default,
+        // but we want our bottom bar to sit on top of the keyboard or stay at bottom.
+        resizeToAvoidBottomInset: true,
+        body: SafeArea(
+          child: Consumer<SettingsProvider>(
+            builder: (context, settingsProvider, child) {
+              if (settingsProvider.isLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
 
-            return Column(
-              children: [
-                _buildHeader(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(
-                      20,
-                      20,
-                      20,
-                      100,
-                    ), // Bottom padding for content
-                    child: Column(
-                      children: [
-                        _buildCurrentNumberCard(settingsProvider),
-                        const SizedBox(height: 20),
-                        _buildEmergencyContactCard(settingsProvider),
-                        const SizedBox(height: 20),
-                        _buildAppInfoCard(),
-                        const SizedBox(height: 20),
-                        _buildOfflineInfoCard(),
-                      ],
+              return Column(
+                children: [
+                  _buildHeader(),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(
+                        20,
+                        20,
+                        20,
+                        100,
+                      ), // Bottom padding for content
+                      child: Column(
+                        children: [
+                          _buildCurrentNumberCard(settingsProvider),
+                          const SizedBox(height: 20),
+                          _buildEmergencyContactCard(settingsProvider),
+                          const SizedBox(height: 20),
+                          _buildAppInfoCard(),
+                          const SizedBox(height: 20),
+                          _buildOfflineInfoCard(),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                _buildBottomActionArea(settingsProvider),
-              ],
-            );
-          },
+                  _buildBottomActionArea(settingsProvider),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
