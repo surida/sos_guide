@@ -51,4 +51,8 @@ abstract final class AppStrings {
   static const String settings = '설정';
   static const String emergencyContact = '비상 연락처';
   static const String save = '저장';
+
+  // Accessibility Hints
+  static const String callEmergencyHintTap = '누르면 119 또는 설정된 번호로 전화 연결을 확인합니다';
+  static const String callEmergencyHintLongPress = '길게 누르면 설정된 번호로 바로 전화합니다';
 }
