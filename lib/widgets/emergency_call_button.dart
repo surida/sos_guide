@@ -24,15 +24,24 @@ class EmergencyCallButton extends StatelessWidget {
       padding: const EdgeInsets.only(
         bottom: 80.0,
       ), // Raise position significantly to avoid bottom nav bar
-      child: GestureDetector(
+      child: Semantics(
+        label: '긴급 전화',
+        button: true,
+        excludeSemantics: true,
+        hint: customContact != null ? '길게 누르면 바로 전화 걸기' : null,
         onTap: () => _showCallDialog(context),
         onLongPress: customContact != null
             ? () => _callNumber(context, customContact!)
             : null,
-        child: Container(
-          width:
-              64, // Slightly smaller than extended FAB but large enough for tap
-          height: 64,
+        child: GestureDetector(
+          onTap: () => _showCallDialog(context),
+          onLongPress: customContact != null
+              ? () => _callNumber(context, customContact!)
+              : null,
+          child: Container(
+            width:
+                64, // Slightly smaller than extended FAB but large enough for tap
+            height: 64,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
@@ -65,6 +74,7 @@ class EmergencyCallButton extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }
