@@ -1,0 +1,3 @@
+## 2024-10-25 - GestureDetector Accessibility Trap
+**Learning:** `GestureDetector` is invisible to screen readers (Semantics tree) by default. Wrapping it in `Semantics` is required, but it doesn't automatically expose long-press actions unless explicitly defined in `Semantics(onLongPress: ...)` and `hasLongPressAction: true` (inferred). Visual children of a button should often be excluded from semantics to provide a clean label.
+**Action:** When using `GestureDetector` for custom buttons, always wrap in `Semantics` with `button: true`, a clear `label`, and explicit action callbacks. Use `ExcludeSemantics` for decorative children.
