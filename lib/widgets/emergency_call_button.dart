@@ -24,32 +24,39 @@ class EmergencyCallButton extends StatelessWidget {
       padding: const EdgeInsets.only(
         bottom: 80.0,
       ), // Raise position significantly to avoid bottom nav bar
-      child: GestureDetector(
+      child: Semantics(
+        button: true,
+        label: AppStrings.callEmergency,
+        hint: customContact != null ? AppStrings.callEmergencyHint : null,
         onTap: () => _showCallDialog(context),
         onLongPress: customContact != null
             ? () => _callNumber(context, customContact!)
             : null,
-        child: Container(
-          width:
-              64, // Slightly smaller than extended FAB but large enough for tap
-          height: 64,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
-            border: Border.all(
-              color: borderColor ?? Colors.white.withOpacity(0.5),
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.alertRed.withOpacity(0.4),
-                blurRadius: 10,
-                spreadRadius: 2,
-                offset: const Offset(0, 4),
+        child: GestureDetector(
+          onTap: () => _showCallDialog(context),
+          onLongPress: customContact != null
+              ? () => _callNumber(context, customContact!)
+              : null,
+          child: Container(
+            width: 64, // Slightly smaller than extended FAB but large enough for tap
+            height: 64,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.alertRed.withOpacity(0.8), // Semi-transparent
+              border: Border.all(
+                color: borderColor ?? Colors.white.withOpacity(0.5),
+                width: 2,
               ),
-            ],
-          ),
-          child: Column(
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.alertRed.withOpacity(0.4),
+                  blurRadius: 10,
+                  spreadRadius: 2,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: const [
               Icon(Icons.phone_in_talk, color: Colors.white, size: 28),
@@ -65,6 +72,7 @@ class EmergencyCallButton extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }
