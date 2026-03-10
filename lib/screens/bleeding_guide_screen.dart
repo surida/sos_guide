@@ -891,6 +891,7 @@ class _BleedingGuideScreenState extends State<BleedingGuideScreen> {
                 child: OutlinedButton(
                   onPressed: _goToPreviousStep,
                   style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.white,
                     foregroundColor: AppColors.bleedingRed,
                     side: const BorderSide(
                       color: AppColors.bleedingRed,

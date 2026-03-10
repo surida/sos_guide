@@ -632,6 +632,7 @@ class _CprGuideScreenState extends State<CprGuideScreen> {
                 child: OutlinedButton(
                   onPressed: _goToPreviousStep,
                   style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.white,
                     foregroundColor: AppColors.alertRed,
                     side: const BorderSide(color: AppColors.alertRed, width: 2),
                     shape: RoundedRectangleBorder(

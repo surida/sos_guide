@@ -461,6 +461,7 @@ class _ChokingGuideScreenState extends State<ChokingGuideScreen> {
                 child: OutlinedButton(
                   onPressed: _goToPreviousStep,
                   style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.white,
                     foregroundColor: AppColors.airwayBlue,
                     side: const BorderSide(
                       color: AppColors.airwayBlue,

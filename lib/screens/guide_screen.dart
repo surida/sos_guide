@@ -424,6 +424,7 @@ class _GuideScreenState extends State<GuideScreen> {
                       style: TextStyle(color: widget.situation.color),
                     ),
                     style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.white,
                       minimumSize: const Size(0, AppSizes.buttonHeight),
                       side: BorderSide(color: widget.situation.color),
                     ),

@@ -62,18 +62,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(
+                      padding: EdgeInsets.fromLTRB(
                         20,
                         20,
                         20,
-                        100,
-                      ), // Bottom padding for content
+                        kDebugMode ? 100 : 20,
+                      ), // Bottom padding: larger when bottom action bar exists
                       child: Column(
                         children: [
                           _buildCurrentNumberCard(settingsProvider),
                           const SizedBox(height: 20),
-                          _buildEmergencyContactCard(settingsProvider),
-                          const SizedBox(height: 20),
+                          if (kDebugMode) ...[
+                            _buildEmergencyContactCard(settingsProvider),
+                            const SizedBox(height: 20),
+                          ],
                           _buildAppInfoCard(),
                           const SizedBox(height: 20),
                           _buildOfflineInfoCard(),
@@ -81,7 +83,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                   ),
-                  _buildBottomActionArea(settingsProvider),
+                  if (kDebugMode) _buildBottomActionArea(settingsProvider),
                 ],
               );
             },
@@ -253,7 +255,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _buildCurrentNumberCard(SettingsProvider provider) {
     final effectiveNumber = provider.effectiveEmergencyNumber;
     final isCustom = provider.hasEmergencyContact;
-    final isDebug = kDebugMode;
+
+    // Release 모드: 항상 119 표시
+    // Debug 모드: 사용자 설정 번호 또는 테스트 기본값 표시
+    final displayNumber = kDebugMode ? effectiveNumber : '119';
+    final badgeText = kDebugMode
+        ? (isCustom ? '테스트 번호 설정됨' : '기본값 (테스트 모드)')
+        : '대한민국 응급전화';
 
     return Container(
       width: double.infinity,
@@ -292,7 +300,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            '현재 비상 연락처',
+            '비상 연락처',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.8),
               fontSize: 14,
@@ -300,7 +308,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            effectiveNumber,
+            displayNumber,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 36,
@@ -316,11 +324,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
-              isCustom
-                  ? '사용자 설정'
-                  : isDebug
-                  ? '기본값 (테스트 모드)'
-                  : '기본값 (119)',
+              badgeText,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.9),
                 fontSize: 12,

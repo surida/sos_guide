@@ -369,6 +369,7 @@ class _SeizureGuideScreenState extends State<SeizureGuideScreen> {
                 child: OutlinedButton(
                   onPressed: _goToPreviousStep,
                   style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.white,
                     foregroundColor: _seizureColor,
                     side: const BorderSide(color: _seizureColor, width: 2),
                     shape: RoundedRectangleBorder(
