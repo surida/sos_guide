@@ -61,7 +61,7 @@ def generate_screenshots():
         img = Image.new('RGB', (WIDTH, HEIGHT), color=bg_color)
         draw = ImageDraw.Draw(img)
         
-        # Text color
+        # Save text layer color
         text_color = screen.get("text_color", (255, 255, 255))
         
         # Draw Title
@@ -75,30 +75,71 @@ def generate_screenshots():
             
         # Draw Subtitle
         y_text += 60 # Gap between title and subtitle
-        bbox = draw.textbbox((0, 0), screen["subtitle"], font=subtitle_font)
+        subtitle_text = screen["subtitle"]
+        bbox = draw.textbbox((0, 0), subtitle_text, font=subtitle_font)
         w = bbox[2] - bbox[0]
         # Adjust text color a bit depending on background
         sub_text_color = text_color if text_color == (23, 23, 23) else (255, 255, 255, 220)
-        draw.text(((WIDTH - w) / 2, y_text), screen["subtitle"], font=subtitle_font, fill=sub_text_color)
+        draw.text(((WIDTH - w) / 2, y_text), subtitle_text, font=subtitle_font, fill=sub_text_color)
         
-        # Draw Phone Mockup Placeholder
-        placeholder_color = (19, 19, 19)
-        # Phone body
-        draw.rounded_rectangle([200, 850, 1084, 2778], radius=60, fill=placeholder_color, outline=(255,255,255,50), width=4)
+        # Prepare Phone Mockup Variables
+        phone_x_start = 175
+        phone_y_start = 850
+        phone_width = 934 # Proportional to iPhone 16 Pro Max aspect ratio (basically the 1284x2778)
+        phone_height = 2021 # (934 / 1290) * 2796
         
-        # Inner screen
-        draw.rounded_rectangle([220, 870, 1064, 2778], radius=50, fill=(245, 247, 250), outline=None)
+        # Phone body (Bezel)
+        bezel_color = (30, 30, 30)
+        draw.rounded_rectangle(
+            [phone_x_start, phone_y_start, phone_x_start + phone_width, phone_y_start + phone_height], 
+            radius=90, 
+            fill=bezel_color, 
+            outline=(255,255,255,100), 
+            width=6
+        )
+        
+        # Inner screen area defined
+        screen_x_start = phone_x_start + 26
+        screen_y_start = phone_y_start + 26
+        screen_inner_width = phone_width - 52
+        screen_inner_height = phone_height - 52
+        
+        # Try to load raw screenshot
+        raw_path = f"assets/screenshots/raw/{screen['filename']}"
+        if os.path.exists(raw_path):
+            try:
+                raw_img = Image.open(raw_path)
+                # Resize to fit inner screen
+                raw_img_resized = raw_img.resize((screen_inner_width, screen_inner_height), Image.Resampling.LANCZOS)
+                
+                # Create mask for rounded corners of the screen
+                mask = Image.new('L', (screen_inner_width, screen_inner_height), 0)
+                mask_draw = ImageDraw.Draw(mask)
+                mask_draw.rounded_rectangle([0, 0, screen_inner_width, screen_inner_height], radius=70, fill=255)
+                
+                # Paste the resized screenshot using the rounded mask
+                img.paste(raw_img_resized, (screen_x_start, screen_y_start), mask)
+            except Exception as e:
+                print(f"Error processing {raw_path}: {e}")
+                # Fallback to white rectangle
+                draw.rounded_rectangle([screen_x_start, screen_y_start, screen_x_start + screen_inner_width, screen_y_start + screen_inner_height], radius=70, fill=(245, 247, 250), outline=None)
+        else:
+            # Fallback inner screen
+            draw.rounded_rectangle([screen_x_start, screen_y_start, screen_x_start + screen_inner_width, screen_y_start + screen_inner_height], radius=70, fill=(245, 247, 250), outline=None)
+            
+            # Text indicating mockup content depending on screen
+            mockup_text_font = ImageFont.truetype("/System/Library/Fonts/AppleSDGothicNeo.ttc", 60, index=1)
+            mockup_text = screen["filename"].replace(".png", "")
+            m_bbox = draw.textbbox((0, 0), mockup_text, font=mockup_text_font)
+            m_w = m_bbox[2] - m_bbox[0]
+            draw.text(((WIDTH - m_w) / 2, 1200), f"[{mockup_text}]\nApp Screenshot\nGoes Here", font=mockup_text_font, fill=(150, 150, 150), align="center")
 
-        # Dynamic Island/Notch placeholder
-        draw.rounded_rectangle([450, 885, 834, 925], radius=20, fill=(0,0,0), outline=None)
-        
-        # Text indicating mockup content depending on screen
-        mockup_text_font = ImageFont.truetype("/System/Library/Fonts/AppleSDGothicNeo.ttc", 60, index=1)
-        mockup_text = screen["filename"].replace(".png", "")
-        m_bbox = draw.textbbox((0, 0), mockup_text, font=mockup_text_font)
-        m_w = m_bbox[2] - m_bbox[0]
-        draw.text(((WIDTH - m_w) / 2, 1200), f"[{mockup_text}]\nApp Screenshot\nGoes Here", font=mockup_text_font, fill=(150, 150, 150), align="center")
-
+        # Dynamic Island placeholder overlay
+        island_width = 300
+        island_height = 85
+        island_x = phone_x_start + (phone_width - island_width) / 2
+        island_y = screen_y_start + 25
+        draw.rounded_rectangle([island_x, island_y, island_x + island_width, island_y + island_height], radius=40, fill=(0,0,0), outline=None)
         
         # Save image
         output_path = os.path.join(OUTPUT_DIR, screen["filename"])
@@ -107,3 +148,4 @@ def generate_screenshots():
 
 if __name__ == "__main__":
     generate_screenshots()
+
